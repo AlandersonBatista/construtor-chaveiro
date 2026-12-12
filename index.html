@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaveiros TRIUNO ATELIÊ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&family=Pacifico&family=Lobster&family=Bebas+Neue&family=Montserrat:wght@800&family=Fredoka:wght@700&family=Dancing+Script:wght@700&family=Anton&family=Permanent+Marker&family=Righteous&family=Great+Vibes&family=Baloo+2:wght@800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina prática — direto, sem enfeite, como a tela de um fatiador.
+   IDEA: a mesa de impressão (placa PEI texturizada) onde a peça já aparece pronta.
+   PICTURE: prévia 3D ao vivo do chaveiro sobre a placa escura, grande, no topo.
+   COLOUR and TYPE: branco, grafite da placa, laranja-filamento como destaque; Outfit + Inter.
+   LAYOUT: prévia à esquerda e controles à direita; no celular, prévia em cima e controles embaixo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--panel:light-dark(#f4f4f3,#1d2023);--line:light-dark(#e2e2df,#2c3034);--ink:light-dark(#17191c,#eceef0);--mute:light-dark(#5d636b,#a0a7af);--plate:#24282d;--acc:#f25a12;--accInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px);font-weight:700}
+h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);max-width:1240px;margin:0 auto;padding-top:0}
+.left{position:sticky;top:16px;align-self:start}
+.fig{position:relative;min-height:340px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--plate);background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:14px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.busy{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:5px 10px;border-radius:8px;display:none}
+.views{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;background:rgba(0,0,0,.45);padding:4px;border-radius:10px}
+.views button{background:transparent;color:#fff;border:0;font:600 14px Inter,sans-serif;padding:8px 12px;border-radius:7px;min-height:36px;cursor:pointer}
+.views button[aria-pressed=true]{background:#fff;color:#17191c}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.stats b{color:var(--ink);font-weight:600;white-space:nowrap}
+.warn{margin-top:10px;font-size:14px;color:light-dark(#9a3412,#fdba74);display:none}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{appearance:none;border:0;background:var(--acc);color:var(--accInk);font:600 16px Inter,sans-serif;padding:12px 20px;border-radius:10px;min-height:48px;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{font-size:14px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.6em;align-items:center;gap:10px;min-height:44px}
+.row label{font-size:14px;font-weight:500}
+.row output{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.numw{display:flex;align-items:center;gap:3px;justify-content:flex-end}
+.num{width:4.4em;font:15px Inter,sans-serif;padding:6px 6px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right;min-height:36px;-moz-appearance:textfield}
+.num::-webkit-inner-spin-button,.num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.unit{font-size:13px;color:var(--mute);min-width:1.6em}
+.row.wide{grid-template-columns:8.5em minmax(0,1fr)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+textarea{font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical;min-height:44px}
+select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.sw button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.sw i{width:30px;height:30px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);flex:none}
+.sw button.off{opacity:.55}.sw button.off span{text-decoration:line-through}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.pitem{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pitem img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:var(--plate);flex:none}
+.pitem .pt{flex:1;min-width:0}.pitem .pt b{display:block;font-size:14px;overflow-wrap:anywhere}.pitem .pt span{font-size:12px;color:var(--mute)}
+.pitem button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px}
+.file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file label.btn{display:inline-flex;align-items:center}
+.fname{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tips{max-width:1240px;margin:0 auto;padding-top:0}
+.tips ul{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px;max-width:75ch}
+.tips li{margin:4px 0}
+.drop{outline:3px dashed var(--acc);outline-offset:-6px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.left{position:static}}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr) 6.2em}.row.wide{grid-template-columns:7em minmax(0,1fr)}.fig{aspect-ratio:1/1;min-height:300px}}
+</style>
+</head>
+<body>
+<header class="band top" style="max-width:1240px;margin:0 auto">
+  <h1>Logo para chaveiro 3D</h1>
+  <p>Envie a logo ou digite um texto e gere um chaveiro ou um estampador magnético para sacolas de papel, com os arquivos STL prontos para fatiar. Tudo é processado no seu aparelho.</p>
+</header>
+
+<main class="band app">
+  <section class="left">
+    <div class="fig" id="fig">
+      <canvas id="cv" aria-label="Prévia do chaveiro"></canvas>
+      <div class="busy" id="busy">Calculando…</div>
+      <div class="badge" id="badge">—</div>
+      <div class="views" role="group" aria-label="Vista">
+        <button type="button" id="v3d" aria-pressed="true">3D</button>
+        <button type="button" id="vtop" aria-pressed="false">Topo</button>
+        <button type="button" id="vside" aria-pressed="false">Lateral</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="warn" id="warn"></div>
+    <div class="dl">
+      <button type="button" class="btn" id="dlbtn">Baixar STL (.zip)</button>
+      <span class="msg" id="dlmsg"></span>
+    </div>
+    <div class="panel proj" style="margin-top:18px">
+      <h2>Projetos salvos</h2>
+      <p class="hint" style="margin:0 0 8px">Cada download fica salvo aqui com as configurações e a imagem, para abrir e editar depois. Fica guardado neste navegador.</p>
+      <div class="file"><input type="text" id="pname" placeholder="Nome do projeto (ex.: Totem Triuno)" style="flex:1 1 180px;font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
+        <button type="button" class="btn ghost" id="psave">Salvar agora</button></div>
+      <div id="plist"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2>O que fazer</h2>
+      <div class="seg" role="group" aria-label="Produto">
+        <button type="button" data-prod="keychain">Chaveiro</button>
+        <button type="button" data-prod="kid">Desenho infantil</button>
+        <button type="button" data-prod="totem">Totem de mesa</button>
+        <button type="button" data-prod="stamp">Estampador de papel</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Imagem</h2>
+      <div class="file">
+        <input type="file" id="file" accept="image/*,.svg">
+        <label for="file" class="btn" tabindex="0">Escolher logo</label>
+        <span class="fname" id="fname">Exemplo carregado — troque pela sua logo</span>
+      </div>
+      <div class="row wide" style="margin-top:8px"><label for="cmode">Cores</label>
+        <select id="cmode" data-k="cmode">
+          <option value="single">Relevo de uma cor</option>
+          <option value="colors">Separar por cor (multicolor)</option>
+        </select></div>
+      <div id="colBox">
+        <div class="row"><label for="ncol">Quantas cores</label><input type="range" id="ncol" data-k="ncol" min="2" max="8" step="1"><output data-for="ncol"></output></div>
+        <div class="sw" id="sw"></div>
+        <p class="hint">Toque numa cor para alternar entre <b>relevo</b> e <b>fundo</b>. O fundo some e mostra a base (use a cor da base igual à do fundo, ex.: branco).</p>
+      </div>
+      <div class="row wide" id="modeRow"><label for="mode">O que vira relevo</label>
+        <select id="mode" data-k="mode">
+          <option value="auto">Automático</option>
+          <option value="dark">Partes escuras</option>
+          <option value="light">Partes claras</option>
+          <option value="alpha">Tudo que não é transparente</option>
+          <option value="paper">Foto de desenho no papel</option>
+        </select></div>
+      <div class="row" id="thrRow"><label for="thr">Sensibilidade</label><input type="range" id="thr" data-k="thr" min="10" max="245" step="1"><output data-for="thr"></output></div>
+      <label class="chk" id="nolRow"><input type="checkbox" id="nolines" data-k="nolines"> Remover linhas do caderno</label>
+      <div class="row"><label for="grow">Engrossar traços</label><input type="range" id="grow" data-k="grow" min="0" max="1.5" step="0.05"><output data-for="grow" data-u=" mm"></output></div>
+      <div class="row"><label for="smooth">Suavizar bordas</label><input type="range" id="smooth" data-k="smooth" min="0" max="1" step="0.05"><output data-for="smooth" data-u=" mm"></output></div>
+      <label class="chk"><input type="checkbox" id="inv" data-k="inv"> Inverter (trocar relevo e fundo)</label>
+    </div>
+
+    <div class="panel">
+      <h2>Texto</h2>
+      <div class="row wide"><label for="src">Usar</label>
+        <select id="src" data-k="src">
+          <option value="image">Só a imagem</option>
+          <option value="text">Só o texto</option>
+          <option value="both">Imagem + texto</option>
+        </select></div>
+      <div class="trow">
+        <div class="row wide"><label for="text">Texto</label><textarea id="text" data-k="text" rows="2" placeholder="Digite um nome ou frase"></textarea></div>
+        <div class="row wide"><label for="font">Fonte</label>
+          <select id="font" data-k="font">
+            <option value="Pacifico">Pacifico (cursiva)</option>
+            <option value="Dancing Script">Dancing Script (cursiva)</option>
+            <option value="Great Vibes">Great Vibes (elegante)</option>
+            <option value="Lobster">Lobster</option>
+            <option value="Fredoka">Fredoka (arredondada)</option>
+            <option value="Baloo 2">Baloo (infantil)</option>
+            <option value="Righteous">Righteous</option>
+            <option value="Montserrat">Montserrat (forte)</option>
+            <option value="Bebas Neue">Bebas Neue (alta)</option>
+            <option value="Anton">Anton (condensada)</option>
+            <option value="Permanent Marker">Permanent Marker (pincel)</option>
+            <option value="Outfit">Outfit (moderna)</option>
+            <option value="Alfa Slab One">Alfa Slab (serifada forte)</option>
+          </select></div>
+        <div class="row"><label for="bold">Engrossar letras</label><input type="range" id="bold" data-k="bold" min="0" max="12" step="0.5"><output data-for="bold"></output></div>
+        <div class="row"><label for="ls">Espaço entre letras</label><input type="range" id="ls" data-k="ls" min="-10" max="40" step="1"><output data-for="ls"></output></div>
+      </div>
+      <div class="brow">
+        <div class="row wide"><label for="tpos">Posição do texto</label>
+          <select id="tpos" data-k="tpos">
+            <option value="below">Abaixo da imagem</option>
+            <option value="above">Acima da imagem</option>
+            <option value="right">À direita</option>
+            <option value="left">À esquerda</option>
+          </select></div>
+        <div class="row"><label for="tsize">Tamanho do texto</label><input type="range" id="tsize" data-k="tsize" min="15" max="150" step="1"><output data-for="tsize" data-u="%"></output></div>
+        <div class="row"><label for="tgap">Distância</label><input type="range" id="tgap" data-k="tgap" min="-20" max="40" step="1"><output data-for="tgap" data-u="%"></output></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Tamanho</h2>
+      <div id="sizeRows">
+      <div class="row" id="widthRow"><label for="width">Largura do desenho</label><input type="range" id="width" data-k="width" min="15" max="250" step="1"><output data-for="width" data-u=" mm"></output></div>
+      <label class="chk" id="lockRow"><input type="checkbox" id="lock" data-k="lock"> Manter proporção (largura e altura juntas)</label>
+      <div class="row" id="lhgRow"><label for="lhg">Altura do desenho (0 = proporcional)</label><input type="range" id="lhg" data-k="lhg" min="0" max="200" step="0.5"><output data-for="lhg" data-u=" mm"></output></div>
+      </div>
+      <div class="row wide"><label for="res">Detalhe</label>
+        <select id="res" data-k="res" data-num="1">
+          <option value="0.1">Fino (0,1 mm) — arquivo maior</option>
+          <option value="0.15">Alto (0,15 mm)</option>
+          <option value="0.2">Normal (0,2 mm)</option>
+          <option value="0.3">Rápido (0,3 mm)</option>
+        </select></div>
+    </div>
+
+    <div class="panel" id="kidPanel">
+      <h2>Desenho infantil</h2>
+      <p class="hint" style="margin:0 0 8px">Tire uma foto do desenho de cima, com boa luz e o papel ocupando a foto. Digite o nome da criança no painel Texto.</p>
+      <div class="row"><label for="kd">Diâmetro</label><input type="range" id="kd" data-k="kd" min="25" max="80" step="1"><output data-for="kd" data-u=" mm"></output></div>
+      <div class="row"><label for="kz">Tamanho do desenho</label><input type="range" id="kz" data-k="kz" min="50" max="180" step="1"><output data-for="kz" data-u="%"></output></div>
+      <div class="row"><label for="ky">Subir / descer</label><input type="range" id="ky" data-k="ky" min="-30" max="30" step="1"><output data-for="ky" data-u="%"></output></div>
+      <div class="row"><label for="kh">Altura do nome</label><input type="range" id="kh" data-k="kh" min="2.5" max="10" step="0.1"><output data-for="kh" data-u=" mm"></output></div>
+      <div class="row"><label for="kb">Distância da borda</label><input type="range" id="kb" data-k="kb" min="0.6" max="5" step="0.1"><output data-for="kb" data-u=" mm"></output></div>
+      <label class="chk"><input type="checkbox" id="kout" data-k="kout"> Só contornos (tirar pintura, rabiscos e pautas)</label>
+      <div class="row wide"><label for="kcm">Cores do desenho</label>
+        <select id="kcm" data-k="kcm">
+          <option value="single">Uma cor (traço)</option>
+          <option value="colors">Cores originais (multicolor)</option>
+        </select></div>
+      <div id="kcBox">
+        <div class="row"><label for="kcol">Quantas cores</label><input type="range" id="kcol" data-k="kcol" min="2" max="7" step="1"><output data-for="kcol"></output></div>
+        <div class="sw" id="ksw"></div>
+        <p class="hint" id="kcHint">Toque numa cor para ignorá-la (por exemplo, um rabisco de lápis claro).</p>
+      </div>
+      <label class="chk"><input type="checkbox" id="kfill" data-k="kfill"> Preencher o desenho (partes fechadas)</label>
+      <div class="row wide"><label for="cf">Cor do preenchimento</label><input type="color" id="cf" data-k="cf"></div>
+    </div>
+
+    <div class="panel" id="totemPanel">
+      <h2>Totem</h2>
+      <h2 style="font-size:15px;margin:2px 0 4px">Letras de cima</h2>
+      <div id="totemSize"></div>
+      <p class="hint" style="margin:0 0 6px">Para letras soltas (sem placa atrás), escolha <b>Sem base</b> no painel Base.</p>
+      <label class="chk"><input type="checkbox" id="flat" data-k="flat"> Fundo reto (apoio firme no suporte)</label>
+      <div class="row wide"><label for="att">Fixação</label>
+        <select id="att" data-k="att">
+          <option value="tab">Lingueta única no meio</option>
+          <option value="pins">Um encaixe em cada letra/peça</option>
+          <option value="none">Sem encaixe (colar em cima)</option>
+        </select></div>
+      <label class="chk" id="bkRow"><input type="checkbox" id="bk" data-k="bk"> Apoio atrás das peças soltas (pontos, acentos)</label>
+      <div id="bkBox">
+        <div class="row"><label for="bkt">Apoio: espessura</label><input type="range" id="bkt" data-k="bkt" min="1.5" max="20" step="0.5"><output data-for="bkt" data-u=" mm"></output></div>
+        <div class="row"><label for="bkm">Apoio: borda em volta</label><input type="range" id="bkm" data-k="bkm" min="0.5" max="8" step="0.1"><output data-for="bkm" data-u=" mm"></output></div>
+      </div>
+      <div class="row" id="pwRow"><label for="pw">Largura de cada encaixe</label><input type="range" id="pw" data-k="pw" min="2" max="30" step="0.5"><output data-for="pw" data-u=" mm"></output></div>
+      <div class="row" id="twRow2"><label for="td">Encaixe: altura</label><input type="range" id="td" data-k="td" min="3" max="40" step="0.5"><output data-for="td" data-u=" mm"></output></div>
+      <div class="row" id="twRow"><label for="tw">Encaixe: largura</label><input type="range" id="tw" data-k="tw" min="20" max="90" step="1"><output data-for="tw" data-u="%"></output></div>
+      <div class="row"><label for="tcl">Folga do encaixe</label><input type="range" id="tcl" data-k="tcl" min="0.05" max="0.6" step="0.05"><output data-for="tcl" data-u=" mm"></output></div>
+      <div class="row"><label for="sdp">Suporte: profundidade (frente-trás)</label><input type="range" id="sdp" data-k="sdp" min="15" max="150" step="1"><output data-for="sdp" data-u=" mm"></output></div>
+      <div class="row"><label for="sh">Suporte: altura</label><input type="range" id="sh" data-k="sh" min="5" max="60" step="0.5"><output data-for="sh" data-u=" mm"></output></div>
+      <div class="row"><label for="swl">Suporte: largura total (0 = automática)</label><input type="range" id="swl" data-k="swl" min="0" max="300" step="1"><output data-for="swl" data-u=" mm"></output></div>
+      <div class="row" id="smRow"><label for="sm">Suporte: sobra de cada lado</label><input type="range" id="sm" data-k="sm" min="-40" max="60" step="1"><output data-for="sm" data-u=" mm"></output></div>
+      <div class="row"><label for="spos">Posição das letras (frente ↔ fundo)</label><input type="range" id="spos" data-k="spos" min="-100" max="100" step="1"><output data-for="spos" data-u="%"></output></div>
+      <div class="row"><label for="sr">Suporte: cantos</label><input type="range" id="sr" data-k="sr" min="0" max="20" step="0.5"><output data-for="sr" data-u=" mm"></output></div>
+      <div class="row wide"><label for="cs">Cor do suporte</label><input type="color" id="cs" data-k="cs"></div>
+      <h2 style="margin-top:14px">Texto na frente do suporte</h2>
+      <div class="row wide"><label for="stxt">Texto</label><input type="text" id="stxt" data-k="stxt" placeholder="Ex.: ATELIÊ" style="font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%"></div>
+      <div class="row wide"><label for="sfont">Fonte</label><select id="sfont" data-k="sfont"></select></div>
+      <div class="row"><label for="stw">Largura do texto</label><input type="range" id="stw" data-k="stw" min="0" max="300" step="1"><output data-for="stw" data-u=" mm"></output></div>
+      <div class="row"><label for="sth">Altura das letras</label><input type="range" id="sth" data-k="sth" min="3" max="40" step="0.5"><output data-for="sth" data-u=" mm"></output></div>
+      <div class="row"><label for="stk">Espessura</label><input type="range" id="stk" data-k="stk" min="0.6" max="5" step="0.1"><output data-for="stk" data-u=" mm"></output></div>
+      <div class="row"><label for="sls">Espaço entre letras</label><input type="range" id="sls" data-k="sls" min="-10" max="80" step="1"><output data-for="sls"></output></div>
+      <div class="row wide"><label for="stc">Cor do texto</label><input type="color" id="stc" data-k="stc"></div>
+      <p class="hint">Todas as peças saem deitadas, prontas para imprimir. Confira o encaixe na vista Lateral.</p>
+    </div>
+
+    <div class="panel" id="stampPanel">
+      <h2>Estampador</h2>
+      <div class="row wide"><label for="spre">Tamanho</label>
+        <select id="spre">
+          <option value="">Personalizado</option>
+          <option value="25">Sacola pequena (logo 25 mm)</option>
+          <option value="35">Sacola média (logo 35 mm)</option>
+          <option value="50">Sacola grande (logo 50 mm)</option>
+          <option value="70">Extra grande (logo 70 mm)</option>
+        </select></div>
+      <div class="row"><label for="pm">Margem da placa</label><input type="range" id="pm" data-k="pm" min="1" max="20" step="0.5"><output data-for="pm" data-u=" mm"></output></div>
+      <label class="chk"><input type="checkbox" id="sq" data-k="sq"> Placa quadrada</label>
+      <div class="row"><label for="spw">Largura da placa (0 = automática)</label><input type="range" id="spw" data-k="spw" min="0" max="250" step="0.5"><output data-for="spw" data-u=" mm"></output></div>
+      <div class="row"><label for="sph">Altura da placa (0 = automática)</label><input type="range" id="sph" data-k="sph" min="0" max="250" step="0.5"><output data-for="sph" data-u=" mm"></output></div>
+      <div class="row"><label for="pr">Raio dos cantos</label><input type="range" id="pr" data-k="pr" min="0" max="15" step="0.5"><output data-for="pr" data-u=" mm"></output></div>
+      <div class="row"><label for="pt">Espessura da placa</label><input type="range" id="pt" data-k="pt" min="3" max="10" step="0.2"><output data-for="pt" data-u=" mm"></output></div>
+      <div class="row"><label for="sd">Altura do relevo</label><input type="range" id="sd" data-k="sd" min="0.4" max="2.5" step="0.1"><output data-for="sd" data-u=" mm"></output></div>
+      <div class="row"><label for="sc">Folga (papel)</label><input type="range" id="sc" data-k="sc" min="0.1" max="1" step="0.05"><output data-for="sc" data-u=" mm"></output></div>
+      <div class="row"><label for="md">Ímã: diâmetro</label><input type="range" id="md" data-k="md" min="0" max="15" step="0.5"><output data-for="md" data-u=" mm"></output></div>
+      <div class="row"><label for="mh">Ímã: altura</label><input type="range" id="mh" data-k="mh" min="1" max="5" step="0.5"><output data-for="mh" data-u=" mm"></output></div>
+      <div class="row wide"><label for="mo">Furo do ímã</label>
+        <select id="mo" data-k="mo">
+          <option value="front">Aberto na frente, fechado atrás</option>
+          <option value="back">Aberto atrás, fechado na frente (embutido)</option>
+        </select></div>
+      <div class="row" id="msRow"><label for="ms">Película na frente</label><input type="range" id="ms" data-k="ms" min="0.2" max="1.5" step="0.1"><output data-for="ms" data-u=" mm"></output></div>
+      <div class="row"><label for="mt">Folga do ímã</label><input type="range" id="mt" data-k="mt" min="0" max="0.6" step="0.05"><output data-for="mt" data-u=" mm"></output></div>
+      <p class="hint">Diâmetro 0 = sem ímãs. Ímãs comuns: 6×2, 8×3, 10×2 mm. Os pontos claros nos cantos da prévia mostram onde ficam os ímãs embutidos. A placa fêmea já sai espelhada: para usar, vire-a como a página de um livro e encaixe sobre a macho.</p>
+    </div>
+
+    <div class="panel" id="basePanel">
+      <h2>Base</h2>
+      <div class="row wide"><label for="base">Formato</label>
+        <select id="base" data-k="base">
+          <option value="contour">Contorno da logo</option>
+          <option value="rect">Retângulo arredondado</option>
+          <option value="circle">Círculo</option>
+          <option value="none">Sem base (só a logo)</option>
+        </select></div>
+      <div class="row" id="marginRow"><label for="margin">Margem</label><input type="range" id="margin" data-k="margin" min="0.5" max="10" step="0.5"><output data-for="margin" data-u=" mm"></output></div>
+      <div class="row" id="radRow"><label for="radius">Raio dos cantos</label><input type="range" id="radius" data-k="radius" min="0" max="15" step="0.5"><output data-for="radius" data-u=" mm"></output></div>
+      <div class="row"><label for="bt" id="btLbl">Espessura da base</label><input type="range" id="bt" data-k="bt" min="1" max="6" step="0.2"><output data-for="bt" data-u=" mm"></output></div>
+      <div class="row"><label for="lh">Letra para fora (relevo)</label><input type="range" id="lh" data-k="lh" min="0" max="5" step="0.1"><output data-for="lh" data-u=" mm"></output></div>
+      <div class="row"><label for="lin">Letra para dentro</label><input type="range" id="lin" data-k="lin" min="0" max="5" step="0.1"><output data-for="lin" data-u=" mm"></output></div>
+      <label class="chk" id="fillRow"><input type="checkbox" id="fill" data-k="fill"> Preencher buracos da base</label>
+    </div>
+
+    <div class="panel" id="ringPanel">
+      <h2>Argola</h2>
+      <div class="row wide"><label for="ring">Posição</label>
+        <select id="ring" data-k="ring">
+          <option value="top">Em cima</option>
+          <option value="tl">Canto superior esquerdo</option>
+          <option value="tr">Canto superior direito</option>
+          <option value="left">Esquerda</option>
+          <option value="right">Direita</option>
+          <option value="bottom">Embaixo</option>
+          <option value="none">Sem argola</option>
+        </select></div>
+      <div class="row"><label for="rd">Diâmetro externo</label><input type="range" id="rd" data-k="rd" min="5" max="20" step="0.5"><output data-for="rd" data-u=" mm"></output></div>
+      <div class="row"><label for="rh">Furo</label><input type="range" id="rh" data-k="rh" min="2" max="12" step="0.5"><output data-for="rh" data-u=" mm"></output></div>
+      <div class="row"><label for="rg">Afastamento</label><input type="range" id="rg" data-k="rg" min="-4" max="5" step="0.1"><output data-for="rg" data-u=" mm"></output></div>
+    </div>
+
+    <div class="panel">
+      <h2>Cores e arquivos</h2>
+      <div class="row wide"><label for="cb">Cor da base</label><input type="color" id="cb" data-k="cb"></div>
+      <div class="row wide"><label for="cl">Cor da logo</label><input type="color" id="cl" data-k="cl"></div>
+      <label class="chk"><input type="checkbox" id="split" data-k="split"> Incluir base e logo separadas (para 2 cores)</label>
+      <div id="assmBox">
+        <div class="row wide"><label for="assm">Como imprimir</label>
+          <select id="assm" data-k="assm">
+            <option value="multi">Multicolor (AMS, tudo junto)</option>
+            <option value="parts">Peças separadas para encaixar e colar</option>
+          </select></div>
+        <div id="partsBox">
+          <div class="row"><label for="pcl">Folga do encaixe</label><input type="range" id="pcl" data-k="pcl" min="0.05" max="0.5" step="0.05"><output data-for="pcl" data-u=" mm"></output></div>
+          <p class="hint">A base sai com rebaixos no formato da logo, e cada cor sai como uma peça separada, deitada, que encaixa no rebaixo. Imprima cada arquivo com um filamento e cole com cola instantânea.</p>
+        </div>
+      </div>
+      <button type="button" class="btn ghost" id="reset" style="margin-top:6px">Restaurar padrões</button>
+    </div>
+  </section>
+</main>
+
+<section class="band tips">
+  <h2>Dicas de impressão</h2>
+  <ul>
+    <li>O .zip traz <b>chaveiro.stl</b> (peça única) e, se marcado, <b>base.stl</b> e <b>logo.stl</b>.</li>
+    <li>Para 2 cores no Bambu Studio ou OrcaSlicer: importe base.stl e logo.stl juntos e responda <b>Sim</b> para carregar como um objeto com várias partes. Depois escolha o filamento de cada parte.</li>
+    <li>Sem AMS: imprima chaveiro.stl e adicione uma pausa ou troca de filamento na camada em que a base termina.</li>
+    <li>Traços com menos de 0,8 mm costumam sumir com bico de 0,4 mm. Aumente a largura ou use “Suavizar bordas”.</li>
+    <li>Para nomes, fontes cursivas (Pacifico, Dancing Script) mantêm as letras ligadas, e “Engrossar letras” deixa traços finos mais fortes.</li>
+    <li>Logos em PNG com fundo transparente ou em preto e branco dão o melhor resultado.</li>
+  </ul>
+</section>
+
+<script>
+{
+/*CORE-START*/
+function inkValues(d, n, mode){
+  const v = new Float32Array(n);
+  for(let p=0;p<n;p++){
+    const r=d[p*4],g=d[p*4+1],b=d[p*4+2],a=d[p*4+3]/255;
+    const lum=0.299*r+0.587*g+0.114*b;
+    v[p] = mode==='alpha' ? a*255 : mode==='dark' ? (255-lum)*a : lum*a;
+  }
+  return v;
+}
+function resolveMode(d, n, mode){
+  if(mode!=='auto') return mode;
+  let t=0; for(let p=0;p<n;p++) if(d[p*4+3]<128) t++;
+  return t>n*0.03 ? 'alpha' : 'dark';
+}
+function boxBlur(v,w,h,r){
+  if(r<1) return v;
+  const tmp=new Float32Array(w*h), out=new Float32Array(w*h), k=2*r+1;
+  for(let y=0;y<h;y++){let s=0;const o=y*w;
+    for(let x=-r;x<=r;x++) s+=v[o+Math.min(w-1,Math.max(0,x))];
+    for(let x=0;x<w;x++){tmp[o+x]=s/k; s+=v[o+Math.min(w-1,x+r+1)]-v[o+Math.max(0,x-r)];}}
+  for(let x=0;x<w;x++){let s=0;
+    for(let y=-r;y<=r;y++) s+=tmp[Math.min(h-1,Math.max(0,y))*w+x];
+    for(let y=0;y<h;y++){out[y*w+x]=s/k; s+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x];}}
+  return out;
+}
+function edt1(f,n,d,v,z){
+  let k=0; v[0]=0; z[0]=-Infinity; z[1]=Infinity;
+  for(let q=1;q<n;q++){
+    let s;
+    while(true){ s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); if(s<=z[k]) k--; else break; }
+    k++; v[k]=q; z[k]=s; z[k+1]=Infinity;
+  }
+  k=0;
+  for(let q=0;q<n;q++){ while(z[k+1]<q) k++; d[q]=(q-v[k])*(q-v[k])+f[v[k]]; }
+}
+function dilate(mask,w,h,r){
+  const BIG=1e20, n=Math.max(w,h), f=new Float64Array(n), d=new Float64Array(n), v=new Int32Array(n), z=new Float64Array(n+1);
+  const g=new Float64Array(w*h);
+  for(let x=0;x<w;x++){ for(let y=0;y<h;y++) f[y]=mask[y*w+x]?0:BIG; edt1(f,h,d,v,z); for(let y=0;y<h;y++) g[y*w+x]=d[y]; }
+  const out=new Uint8Array(w*h), r2=r*r;
+  for(let y=0;y<h;y++){ for(let x=0;x<w;x++) f[x]=g[y*w+x]; edt1(f,w,d,v,z); for(let x=0;x<w;x++) out[y*w+x]=d[x]<=r2?1:0; }
+  return out;
+}
+function fillHoles(m,w,h){
+  const seen=new Uint8Array(w*h), st=[];
+  const push=i=>{ if(!seen[i]&&!m[i]){seen[i]=1;st.push(i);} };
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x);}
+  for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}
+  while(st.length){const i=st.pop(),x=i%w,y=(i-x)/w;
+    if(x>0)push(i-1); if(x<w-1)push(i+1); if(y>0)push(i-w); if(y<h-1)push(i+w);}
+  for(let i=0;i<w*h;i++) if(!m[i]&&!seen[i]) m[i]=1;
+}
+function fixDiag(L,W,H,maxL){
+  for(let k=maxL;k>=1;k--){
+    for(let pass=0;pass<8;pass++){
+      let ch=false;
+      for(let y=0;y<H-1;y++) for(let x=0;x<W-1;x++){
+        const i=y*W+x, a=L[i]>=k, b=L[i+1]>=k, c=L[i+W]>=k, d=L[i+W+1]>=k;
+        if(a&&d&&!b&&!c){ L[i+1]=k; ch=true; }
+        else if(b&&c&&!a&&!d){ L[i]=k; ch=true; }
+      }
+      if(!ch) break;
+    }
+  }
+}
+function fixColorDiag(L,lab,W,H,top){
+  for(let pass=0;pass<60;pass++){
+    let ch=false;
+    for(let y=0;y<H-1;y++) for(let x=0;x<W-1;x++){
+      const i=y*W+x, q=[i,i+1,i+W,i+W+1];
+      if(L[q[0]]!==top&&L[q[1]]!==top&&L[q[2]]!==top&&L[q[3]]!==top) continue;
+      const c=q.map(k=>L[k]===top?lab[k]:-2);
+      const alt=pass>=8&&(pass&1);
+      if(c[0]>=0&&c[0]===c[3]&&c[1]!==c[0]&&c[2]!==c[0]){ if(alt) lab[q[3]]=c[1]>=0?c[1]:c[2]; else lab[c[1]>=0?q[1]:q[2]]=c[0]; ch=true; }
+      else if(c[1]>=0&&c[1]===c[2]&&c[0]!==c[1]&&c[3]!==c[1]){ if(alt) lab[q[2]]=c[0]>=0?c[0]:c[3]; else lab[c[0]>=0?q[0]:q[3]]=c[1]; ch=true; }
+    }
+    if(!ch) return pass;
+  }
+  return -1;
+}
+function kmeans(px,n,K){ // px: Float32Array rgb triples
+  if(n===0) return [];
+  const C=[[px[0],px[1],px[2]]];
+  const d=new Float32Array(n).fill(1e9);
+  while(C.length<K){ const c=C[C.length-1]; let bi=0,bd=-1;
+    for(let i=0;i<n;i++){ const e=(px[i*3]-c[0])**2+(px[i*3+1]-c[1])**2+(px[i*3+2]-c[2])**2; if(e<d[i]) d[i]=e; if(d[i]>bd){bd=d[i];bi=i;} }
+    if(bd<1) break; C.push([px[bi*3],px[bi*3+1],px[bi*3+2]]); }
+  const as=new Int32Array(n);
+  for(let it=0;it<15;it++){
+    const sm=C.map(()=>[0,0,0,0]);
+    for(let i=0;i<n;i++){ let b=0,bd=1e18; for(let k=0;k<C.length;k++){ const e=(px[i*3]-C[k][0])**2+(px[i*3+1]-C[k][1])**2+(px[i*3+2]-C[k][2])**2; if(e<bd){bd=e;b=k;} } as[i]=b; const t=sm[b]; t[0]+=px[i*3];t[1]+=px[i*3+1];t[2]+=px[i*3+2];t[3]++; }
+    for(let k=0;k<C.length;k++) if(sm[k][3]) C[k]=[sm[k][0]/sm[k][3],sm[k][1]/sm[k][3],sm[k][2]/sm[k][3]];
+  }
+  const cnt=C.map(()=>0); for(let i=0;i<n;i++) cnt[as[i]]++;
+  return C.map((c,k)=>({c:c.map(Math.round),n:cnt[k]})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n);
+}
+function nearest(C,r,g,b){ let bk=0,bd=1e18; for(let k=0;k<C.length;k++){ const c=C[k].c, e=(r-c[0])**2+(g-c[1])**2+(b-c[2])**2; if(e<bd){bd=e;bk=k;} } return bk; }
+function majority(lab,mask,w,h,passes){
+  for(let p=0;p<passes;p++){ const out=lab.slice();
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x; if(!mask[i]) continue; const cnt=new Map();
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const xx=x+dx,yy=y+dy; if(xx<0||yy<0||xx>=w||yy>=h) continue; const j=yy*w+xx; if(mask[j]&&lab[j]>=0) cnt.set(lab[j],(cnt.get(lab[j])||0)+1); }
+      let b=lab[i],bn=0; for(const [k,v] of cnt) if(v>bn){bn=v;b=k;} out[i]=b; }
+    lab.set(out); }
+}
+const DIRS={top:[0,-1],bottom:[0,1],left:[-1,0],right:[1,0],tl:[-Math.SQRT1_2,-Math.SQRT1_2],tr:[Math.SQRT1_2,-Math.SQRT1_2]};
+function buildModel(P, lm, lw, lh, lab0){
+  const res=P.res, C=mm=>mm/res;
+  let x0=lw,y0=lh,x1=-1,y1=-1;
+  for(let y=0;y<lh;y++) for(let x=0;x<lw;x++) if(lm[y*lw+x]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<0) return null;
+  const bw=x1-x0+1, bh=y1-y0+1, noBase=P.base==='none';
+  let extra = noBase?0:P.margin;
+  if(P.base==='circle') extra = (Math.hypot(bw,bh)/2 - Math.min(bw,bh)/2)*res + P.margin;
+  const ringExtra = P.ring==='none'?0:(P.rd + Math.max(0,P.rg) + P.rh/2);
+  const m = Math.ceil(C(extra+ringExtra+1.5))+2;
+  const W=bw+2*m, H=bh+2*m, N=W*H;
+  const logo=new Uint8Array(N);
+  const lab=new Int16Array(N).fill(-1);
+  for(let y=0;y<bh;y++) for(let x=0;x<bw;x++){ const s=(y+y0)*lw+x+x0, d=(y+m)*W+x+m; logo[d]=lm[s]; if(lab0&&lm[s]) lab[d]=lab0[s]; }
+  let base;
+  const cx=m+bw/2, cy=m+bh/2;
+  if(noBase) base=logo.slice();
+  else if(P.base==='contour') base=dilate(logo,W,H,C(P.margin));
+  else if(P.base==='rect'){
+    base=new Uint8Array(N); const mc=C(P.margin);
+    const rx0=m-mc, rx1=m+bw+mc, ry0=m-mc, ry1=m+bh+mc;
+    const rr=Math.min(C(P.radius),(rx1-rx0)/2,(ry1-ry0)/2);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const px=x+.5, py=y+.5;
+      if(px<rx0||px>rx1||py<ry0||py>ry1) continue;
+      const qx=Math.max(rx0+rr-px,0,px-(rx1-rr)), qy=Math.max(ry0+rr-py,0,py-(ry1-rr));
+      if(qx*qx+qy*qy<=rr*rr) base[y*W+x]=1; }
+  } else {
+    base=new Uint8Array(N); let R=0;
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(logo[y*W+x]){ const d=Math.hypot(x+.5-cx,y+.5-cy); if(d>R)R=d; }
+    R+=C(P.margin); const R2=R*R;
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const dx=x+.5-cx, dy=y+.5-cy; if(dx*dx+dy*dy<=R2) base[y*W+x]=1; }
+  }
+  if(P.fill && !noBase) fillHoles(base,W,H);
+  let hole=null, ringOk=true;
+  if(P.ring!=='none'){
+    const [dx,dy]=DIRS[P.ring]; let last=null;
+    for(let t=0;;t+=0.5){ const px=cx+dx*t, py=cy+dy*t, ix=Math.floor(px), iy=Math.floor(py);
+      if(ix<0||iy<0||ix>=W||iy>=H) break; if(base[iy*W+ix]) last=[px,py]; }
+    if(last){
+      const off=C(P.rh/2+P.rg), rcx=last[0]+dx*off, rcy=last[1]+dy*off, R=C(P.rd/2), r=C(P.rh/2);
+      for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const d=Math.hypot(x+.5-rcx,y+.5-rcy); if(d<=R) base[y*W+x]=1; }
+      hole=[rcx,rcy,r];
+      if(P.rd-P.rh<2) ringOk=false;
+    }
+  }
+  const L=new Uint8Array(N);
+  for(let i=0;i<N;i++) L[i]= base[i] ? (noBase?1:(logo[i]?2:1)) : 0;
+  if(hole){ const [hx,hy,r]=hole;
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(Math.hypot(x+.5-hx,y+.5-hy)<=r) L[y*W+x]=0; }
+  fixDiag(L,W,H,noBase?1:2);
+  const top=noBase?1:2;
+  if(lab0){
+    for(let i=0;i<N;i++) if(L[i]!==top) lab[i]=-1;
+    for(let pass=0;pass<4;pass++) for(let i=0;i<N;i++) if(L[i]===top&&lab[i]<0){ const x=i%W,y=(i-x)/W;
+      for(const k of [i-1,i+1,i-W,i+W,i-W-1,i-W+1,i+W-1,i+W+1]){ if(k>=0&&k<N&&L[k]===top&&lab[k]>=0){ lab[i]=lab[k]; break; } } }
+    for(let i=0;i<N;i++) if(L[i]===top&&lab[i]<0) lab[i]=0;
+    fixColorDiag(L,lab,W,H,top);
+  }
+  const Z = noBase ? [0,P.bt+P.lh] : [0,P.bt,P.bt+P.lh];
+  // count connected pieces (4-neighbour) of L>0
+  const plab=new Int32Array(N); let pieces=0; const st=[];
+  for(let i=0;i<N;i++) if(L[i]&&!plab[i]){ pieces++; plab[i]=pieces; st.push(i);
+    while(st.length){ const j=st.pop(), x=j%W, y=(j-x)/W;
+      const nb=[x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1];
+      for(const k of nb) if(k>=0&&L[k]&&!plab[k]){plab[k]=pieces;st.push(k);} } }
+  return {L,W,H,Z,res,pieces,ringOk,noBase,lab:lab0?lab:null};
+}
+// Heightfield mesher: M[i] = level index into Z (0 = empty). Bottom at Z[0].
+function meshHF(M,W,H,Z,res,sink){
+  const lv=i=>M[i];
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const c=M[j*W+i]; if(!c) continue;
+    const x0=i*res, x1=x0+res, y0=(H-1-j)*res, y1=y0+res, zt=Z[c], zb=Z[0];
+    sink(0,0,1, x0,y0,zt, x1,y0,zt, x1,y1,zt, x0,y1,zt);
+    sink(0,0,-1, x0,y0,zb, x0,y1,zb, x1,y1,zb, x1,y0,zb);
+    const nR = i<W-1?lv(j*W+i+1):0, nL = i>0?lv(j*W+i-1):0, nU = j>0?lv((j-1)*W+i):0, nD = j<H-1?lv((j+1)*W+i):0;
+    for(let k=nR;k<c;k++){ const a=Z[k],b=Z[k+1]; sink(1,0,0, x1,y0,a, x1,y1,a, x1,y1,b, x1,y0,b); }
+    for(let k=nL;k<c;k++){ const a=Z[k],b=Z[k+1]; sink(-1,0,0, x0,y1,a, x0,y0,a, x0,y0,b, x0,y1,b); }
+    for(let k=nU;k<c;k++){ const a=Z[k],b=Z[k+1]; sink(0,1,0, x1,y1,a, x0,y1,a, x0,y1,b, x1,y1,b); }
+    for(let k=nD;k<c;k++){ const a=Z[k],b=Z[k+1]; sink(0,-1,0, x0,y0,a, x1,y0,a, x1,y0,b, x0,y0,b); }
+  }
+}
+// Column mesher: each cell is solid from Z[B[i]] to Z[T[i]] (T=0: empty). Lets pockets open from below.
+function meshCol(T,B,W,H,Z,res,sink){
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const id=j*W+i, t=T[id]; if(!t) continue; const b=B[id];
+    const x0=i*res, x1=x0+res, y0=(H-1-j)*res, y1=y0+res, zt=Z[t], zb=Z[b];
+    sink(0,0,1, x0,y0,zt, x1,y0,zt, x1,y1,zt, x0,y1,zt);
+    sink(0,0,-1, x0,y0,zb, x0,y1,zb, x1,y1,zb, x1,y0,zb);
+    const nb=[[i<W-1?id+1:-1,0],[i>0?id-1:-1,1],[j>0?id-W:-1,2],[j<H-1?id+W:-1,3]];
+    for(const [n,d] of nb){
+      const tn=n>=0?T[n]:0, bn=n>=0?B[n]:0;
+      for(let k=b;k<t;k++){ if(tn&&bn<=k&&k<tn) continue; const a=Z[k],c=Z[k+1];
+        if(d===0) sink(1,0,0, x1,y0,a, x1,y1,a, x1,y1,c, x1,y0,c);
+        else if(d===1) sink(-1,0,0, x0,y1,a, x0,y0,a, x0,y0,c, x0,y1,c);
+        else if(d===2) sink(0,1,0, x1,y1,a, x0,y1,a, x0,y1,c, x1,y1,c);
+        else sink(0,-1,0, x0,y0,a, x1,y0,a, x1,y0,c, x0,y0,c); }
+    }
+  }
+}
+function countQuads(M,W,H,Z,res,B){ let n=0; if(B) meshCol(M,B,W,H,Z,res,()=>{n++;}); else meshHF(M,W,H,Z,res,()=>{n++;}); return n; }
+function toSTL(M,W,H,Z,res,name,B){
+  const q=countQuads(M,W,H,Z,res,B), nt=q*2;
+  const buf=new ArrayBuffer(84+nt*50), dv=new DataView(buf);
+  const hdr=('chaveiro '+name).slice(0,80); for(let i=0;i<hdr.length;i++) dv.setUint8(i,hdr.charCodeAt(i)&127);
+  dv.setUint32(80,nt,true); let o=84;
+  const tri=(nx,ny,nz,ax,ay,az,bx,by,bz,cx,cy,cz)=>{
+    dv.setFloat32(o,nx,true);dv.setFloat32(o+4,ny,true);dv.setFloat32(o+8,nz,true);
+    dv.setFloat32(o+12,ax,true);dv.setFloat32(o+16,ay,true);dv.setFloat32(o+20,az,true);
+    dv.setFloat32(o+24,bx,true);dv.setFloat32(o+28,by,true);dv.setFloat32(o+32,bz,true);
+    dv.setFloat32(o+36,cx,true);dv.setFloat32(o+40,cy,true);dv.setFloat32(o+44,cz,true);
+    dv.setUint16(o+48,0,true); o+=50; };
+  const q4=(nx,ny,nz,ax,ay,az,bx,by,bz,cx,cy,cz,dx,dy,dz)=>{
+    tri(nx,ny,nz,ax,ay,az,bx,by,bz,cx,cy,cz); tri(nx,ny,nz,ax,ay,az,cx,cy,cz,dx,dy,dz); };
+  if(B) meshCol(M,B,W,H,Z,res,q4); else meshHF(M,W,H,Z,res,q4);
+  return new Uint8Array(buf);
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipParts(files){
+  const parts=[], cen=[]; let off=0; const enc=new TextEncoder();
+  for(const f of files){
+    const nm=enc.encode(f.name), crc=crc32(f.data), sz=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(10,0,true);h.setUint16(12,33,true);
+    h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,33,true);
+    c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nm);
+    off+=30+nm.length+sz;
+  }
+  let cs=0; for(const p of cen) cs+=p.length;
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return parts.concat(cen,[new Uint8Array(e.buffer)]);
+}
+function levelsOf(hs){ // hs: {kind:height} -> {Z, map}
+  const vals=[...new Set(Object.values(hs))].sort((a,b)=>a-b), Z=[0,...vals.filter(v=>v>0)], map={};
+  for(const k in hs) map[k]=Z.indexOf(hs[k]); return {Z,map};
+}
+function buildStamp(P, lm, lw, lh){
+  const res=P.res, C=mm=>mm/res;
+  let x0=lw,y0=lh,x1=-1,y1=-1;
+  for(let y=0;y<lh;y++) for(let x=0;x<lw;x++) if(lm[y*lw+x]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<0) return null;
+  const bw=x1-x0+1, bh=y1-y0+1, mc=Math.round(C(P.pm));
+  let pw=bw+2*mc, ph=bh+2*mc; if(P.sq){ pw=ph=Math.max(pw,ph); }
+  const swarn=[];
+  if(P.spw>0){ pw=Math.round(C(P.spw)); if(pw<bw+2){ swarn.push('A largura da placa é menor que a logo: aumente a largura da placa ou diminua a logo.'); pw=bw+2; } }
+  if(P.sph>0){ ph=Math.round(C(P.sph)); if(ph<bh+2){ swarn.push('A altura da placa é menor que a logo: aumente a altura da placa ou diminua a logo.'); ph=bh+2; } }
+  const W=pw+2, H=ph+2, N=W*H, ox=1+Math.floor((pw-bw)/2), oy=1+Math.floor((ph-bh)/2);
+  const plate=new Uint8Array(N), logo=new Uint8Array(N);
+  const rr=Math.min(C(P.pr),pw/2,ph/2);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const px=x+.5, py=y+.5;
+    if(px<1||px>1+pw||py<1||py>1+ph) continue;
+    const qx=Math.max(1+rr-px,0,px-(1+pw-rr)), qy=Math.max(1+rr-py,0,py-(1+ph-rr));
+    if(qx*qx+qy*qy<=rr*rr) plate[y*W+x]=1; }
+  for(let y=0;y<bh;y++) for(let x=0;x<bw;x++) if(lm[(y+y0)*lw+x+x0]) logo[(y+oy)*W+x+ox]=1;
+  const cav=dilate(logo,W,H,C(P.sc));
+  for(let i=0;i<N;i++) if(!plate[i]) cav[i]=0;
+  // magnets at the four corners
+  const mag=new Uint8Array(N), warn=swarn;
+  const mr=C(P.md/2+P.mt), mh=P.mh+P.mt+0.2;
+  if(P.md>0){
+    const ins=Math.max(C(1.6)+mr, rr*(1-Math.SQRT1_2)+mr+C(1));
+    const cs=[[1+ins,1+ins],[1+pw-ins,1+ins],[1+ins,1+ph-ins],[1+pw-ins,1+ph-ins]];
+    let hit=false;
+    for(const [cx,cy] of cs) for(let y=0;y<H;y++) for(let x=0;x<W;x++){ if(Math.hypot(x+.5-cx,y+.5-cy)<=mr){ const i=y*W+x; mag[i]=1; if(cav[i]) hit=true; } }
+    if(hit) warn.push('Os ímãs estão encostando na logo: aumente a margem da placa.');
+    if(P.mo==='front' && mh>P.pt-0.8) warn.push('A placa está fina para esse ímã: deixe pelo menos 0,8 mm abaixo do furo (aumente a espessura).');
+  }
+  const pocket=Math.min(mh,P.pt-0.4), cd=Math.min(P.sd+0.2,P.pt-0.6), back=P.mo!=='front';
+  if(back && P.md>0){
+    const sk=Math.max(0.2,P.ms), bp=Math.max(0.4,P.pt-sk);
+    if(P.mh+P.mt>bp+0.01) warn.push('O ímã é mais alto que o furo e vai ficar saltado atrás: aumente a espessura da placa.');
+    const Z1=levelsOf({pd:bp,plate:P.pt,logo:P.pt+P.sd}), Z2=levelsOf({pd:bp,cav:P.pt-cd,plate:P.pt});
+    const Lm=new Uint8Array(N), Bm=new Uint8Array(N), Km=new Uint8Array(N), Lf=new Uint8Array(N), Bf=new Uint8Array(N), Kf=new Uint8Array(N);
+    for(let i=0;i<N;i++){ if(!plate[i]) continue; Lm[i]=logo[i]?Z1.map.logo:Z1.map.plate; Km[i]=logo[i]?3:(mag[i]?5:2); }
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x, s=y*W+(W-1-x); if(!plate[s]) continue; Lf[i]=cav[s]?Z2.map.cav:Z2.map.plate; Kf[i]=cav[s]?4:(mag[s]?5:2); }
+    fixDiag(Lm,W,H,Z1.Z.length-1); fixDiag(Lf,W,H,Z2.Z.length-1);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x, s=y*W+(W-1-x);
+      if(mag[i]&&Lm[i]>Z1.map.pd) Bm[i]=Z1.map.pd;
+      if(mag[s]&&Lf[i]>Z2.map.pd) Bf[i]=Z2.map.pd; }
+    return {stamp:true,res,W,H,warn,logoMM:[bw*res,bh*res],plateMM:[pw*res,ph*res],
+      parts:[{name:'placa_macho_alto_relevo',L:Lm,B:Bm,K:Km,Z:Z1.Z},{name:'placa_femea_baixo_relevo',L:Lf,B:Bf,K:Kf,Z:Z2.Z}]};
+  }
+  // male (relief up)
+  const lmv=levelsOf({hole:P.pt-pocket,plate:P.pt,logo:P.pt+P.sd});
+  const Lm=new Uint8Array(N), Km=new Uint8Array(N);
+  for(let i=0;i<N;i++){ if(!plate[i]) continue;
+    const k = mag[i]&&!logo[i]?'hole':(logo[i]?'logo':'plate'); Lm[i]=lmv.map[k]; Km[i]=k==='hole'?1:k==='plate'?2:3; }
+  // female (recess, mirrored left-right)
+  const lfv=levelsOf({hole:P.pt-pocket,cav:P.pt-cd,plate:P.pt});
+  const Lf=new Uint8Array(N), Kf=new Uint8Array(N);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x, s=y*W+(W-1-x); if(!plate[s]) continue;
+    const k = cav[s]?'cav':(mag[s]?'hole':'plate'); Lf[i]=lfv.map[k]; Kf[i]=k==='hole'?1:k==='plate'?2:4; }
+  fixDiag(Lm,W,H,lmv.Z.length-1); fixDiag(Lf,W,H,lfv.Z.length-1);
+  return {stamp:true,res,W,H,warn,logoMM:[bw*res,bh*res],plateMM:[pw*res,ph*res],
+    parts:[{name:'placa_macho_alto_relevo',L:Lm,K:Km,Z:lmv.Z},{name:'placa_femea_baixo_relevo',L:Lf,K:Kf,Z:lfv.Z}]};
+}
+function removeSmall(m,w,h,minCells){
+  const seen=new Uint8Array(w*h), st=[], comp=[];
+  for(let i=0;i<w*h;i++) if(m[i]&&!seen[i]){ comp.length=0; st.push(i); seen[i]=1;
+    while(st.length){ const j=st.pop(); comp.push(j); const x=j%w,y=(j-x)/w;
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const xx=x+dx,yy=y+dy; if(xx<0||yy<0||xx>=w||yy>=h) continue; const k=yy*w+xx; if(m[k]&&!seen[k]){seen[k]=1;st.push(k);} } }
+    if(comp.length<minCells) for(const j of comp) m[j]=0; }
+}
+function enclosed(m,w,h){ // cells not in m and not reachable from the border
+  const seen=new Uint8Array(w*h), st=[];
+  const push=i=>{ if(!seen[i]&&!m[i]){seen[i]=1;st.push(i);} };
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x);} for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}
+  while(st.length){const i=st.pop(),x=i%w,y=(i-x)/w; if(x>0)push(i-1); if(x<w-1)push(i+1); if(y>0)push(i-w); if(y<h-1)push(i+w);}
+  const out=new Uint8Array(w*h); for(let i=0;i<w*h;i++) out[i]=!m[i]&&!seen[i]?1:0; return out;
+}
+function buildTotem(P, lm, lw, lh, lab0){
+  const noB=P.base==='none', att=(noB&&P.att==='tab')?'pins':(P.att||'tab');
+  const M0=buildModel(Object.assign({},P,{ring:'none',lh:noB?0:P.lh}),lm,lw,lh,lab0);
+  if(!M0) return null;
+  const res=P.res, C=mm=>mm/res, tdc=att==='none'?0:Math.round(C(P.td)), W=M0.W, H=M0.H+tdc+3, N=W*H, top=noB?1:2;
+  const L=new Uint8Array(N); L.set(M0.L); let lab=null; if(M0.lab){ lab=new Int16Array(N).fill(-1); lab.set(M0.lab); }
+  let x0=W,x1=-1,yb=-1;
+  for(let y=0;y<M0.H;y++) for(let x=0;x<W;x++) if(L[y*W+x]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y>yb)yb=y; }
+  const low=new Int32Array(W).fill(-1);
+  for(let x=0;x<W;x++) for(let y=0;y<M0.H;y++) if(L[y*W+x]) low[x]=y;
+  if(P.flat&&!noB) for(let x=x0;x<=x1;x++) if(low[x]>=0) for(let y=low[x]+1;y<=yb;y++) if(!L[y*W+x]) L[y*W+x]=1;
+  if(noB){ // baseline = where most of the big letters sit (not the lowest stray dot)
+    const seen=new Uint8Array(N), st=[], info=[];
+    for(let i=0;i<N;i++) if(L[i]&&!seen[i]){ seen[i]=1; st.push(i); let a=0,by=-1; while(st.length){ const j=st.pop(); a++; const x=j%W,y=(j-x)/W; if(y>by) by=y;
+        for(const k of [x>0?j-1:-1,x<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1]) if(k>=0&&L[k]&&!seen[k]){seen[k]=1;st.push(k);} } info.push([a,by]); }
+    const amax=Math.max(...info.map(v=>v[0])), big=info.filter(v=>v[0]>=amax*0.3).map(v=>v[1]).sort((a,b)=>a-b);
+    const base=big.length?big[Math.floor(big.length/2)]:yb;
+    for(let y=base+1;y<M0.H;y++) for(let x=0;x<W;x++){ L[y*W+x]=0; if(lab) lab[y*W+x]=-1; }
+    yb=base; }
+  if(P.flat&&noB){ // flat foot for loose letters: trim a thin slice at the common baseline
+    const cut=Math.max(1,Math.round(C(0.6))); for(let y=yb-cut+1;y<=yb;y++) for(let x=0;x<W;x++){ L[y*W+x]=0; if(lab) lab[y*W+x]=-1; }
+    yb-=cut; low.fill(-1); for(let x=0;x<W;x++) for(let y=0;y<=yb;y++) if(L[y*W+x]) low[x]=y; }
+  // pieces (before tabs)
+  const comp=(Lx)=>{ const pl=new Int32Array(N), st=[], out=[]; let n=0;
+    for(let i=0;i<N;i++) if(Lx[i]&&!pl[i]){ n++; pl[i]=n; st.push(i); const cells=[];
+      while(st.length){ const j=st.pop(); cells.push(j); const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]) if(k>=0&&Lx[k]&&!pl[k]){pl[k]=n;st.push(k);} }
+      out.push(cells); }
+    return out; };
+  // tabs: one wide tab, or one small tab per piece
+  const tabs=[], bw=x1-x0+1;
+  const addTab=(tx0,tw)=>{ const tx1=tx0+tw-1; tabs.push([tx0,tx1]);
+    for(let x=tx0;x<=tx1;x++){ let tp=(P.flat&&!noB)?yb:low[x]; if(tp<0) tp=yb; for(let y=tp+1;y<=yb+tdc;y++) if(!L[y*W+x]) L[y*W+x]=1; } };
+  if(att==='tab'){ const tw=Math.max(2,Math.round(bw*P.tw/100)); addTab(Math.round(x0+(bw-tw)/2),tw); }
+  // loose letters: pieces that float (dots, accents) get a backing piece behind them
+  let backing=null; const backTabs=[];
+  const pcs=noB?comp(L).map(cells=>{ let a=W,b=-1,t=H,bt2=-1; for(const j of cells){ const x=j%W,y=(j-x)/W; if(x<a)a=x; if(x>b)b=x; if(y<t)t=y; if(y>bt2)bt2=y; } return {cells,x0:a,x1:b,y0:t,y1:bt2}; }):[];
+  const inGroup=new Set();
+  if(noB&&P.bk){
+    const fl=pcs.filter(p=>p.y1<yb-Math.round(C(1)));
+    const groups=[];
+    for(const f of fl){ let g=groups.find(g=>f.x0<=g.x1+C(1)&&f.x1>=g.x0-C(1)); if(!g){ g={x0:f.x0,x1:f.x1,m:[]}; groups.push(g); } g.m.push(f); g.x0=Math.min(g.x0,f.x0); g.x1=Math.max(g.x1,f.x1); }
+    for(const g of groups){ const gw=g.x1-g.x0+1; for(const p of pcs) if(!g.m.includes(p)&&p.x0<=g.x1&&p.x1>=g.x0&&(p.x1-p.x0+1)<=gw*1.6){ g.m.push(p); } }
+    if(groups.length){
+      backing=new Uint8Array(N);
+      for(const g of groups){ const gm=new Uint8Array(N); let gt=H; for(const p of g.m){ inGroup.add(p); for(const j of p.cells) gm[j]=1; gt=Math.min(gt,p.y0); }
+        const d=dilate(gm,W,H,C(P.bkm));
+        const cx=(g.x0+g.x1+1)/2, hw=Math.max(C(2),(g.x1-g.x0+1)*0.32);
+        for(let y=gt;y<=yb;y++) for(let x=Math.floor(cx-hw);x<=Math.ceil(cx+hw);x++) if(x>=0&&x<W) d[y*W+x]=1;
+        for(let y=yb+1;y<H;y++) for(let x=0;x<W;x++) d[y*W+x]=0;
+        for(let i=0;i<N;i++) if(d[i]) backing[i]=1;
+        if(att!=='none'){ const pw=Math.max(2,Math.round(C(P.pw))), tx0=Math.round(cx-pw/2); backTabs.push([tx0,tx0+pw-1]);
+          for(let x=tx0;x<tx0+pw;x++) for(let y=yb+1;y<=yb+tdc;y++) backing[y*W+x]=1; } }
+      fixDiag(backing,W,H,1);
+    }
+  }
+  if(att==='pins'){ const pw=Math.max(2,Math.round(C(P.pw)));
+    const list=noB?pcs.filter(p=>!inGroup.has(p)).map(p=>p.cells):comp(L);
+    for(const cells of list){ if(cells.length<C(2)*C(2)) continue; let by=-1; for(const j of cells){ const y=Math.floor(j/W); if(y>by) by=y; }
+      let sx=0,c=0; for(const j of cells){ const y=Math.floor(j/W); if(y>=by-Math.round(C(1))){ sx+=j%W; c++; } }
+      const cx=Math.round(sx/c); addTab(cx-Math.floor(pw/2),pw); } }
+  fixDiag(L,W,H,top);
+  if(lab){ for(let y=1;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(L[i]===top&&lab[i]<0&&lab[i-W]>=0) lab[i]=lab[i-W]; }
+    for(let i=0;i<N;i++){ if(L[i]!==top) lab[i]=-1; else if(lab[i]<0) lab[i]=0; } fixColorDiag(L,lab,W,H,top); }
+  const pieces=comp(L).length;
+  // stand
+  const plateW=bw*res, SL=P.swl>0?P.swl:plateW+2*P.sm, SD=P.sdp, SH=P.sh, cl=P.tcl, thick=P.bt;
+  const slotD=Math.min(P.td+0.4,SH-1.2), warn=[];
+  if(att!=='none'&&P.td+0.4>SH-1.2) warn.push('O encaixe é mais alto que o suporte: aumente a altura do suporte ou diminua o encaixe.');
+  if(SD<thick+2*cl+6) warn.push('O suporte está mais fino que '+(noB?'as letras':'a placa')+': aumente a profundidade do suporte (pelo menos '+String(Math.ceil(thick+2*cl+6))+' mm).');
+  if(SL<plateW*0.5) warn.push('O suporte está bem mais estreito que '+(noB?'as letras':'a placa')+': aumente a sobra de cada lado.');
+  const sw=Math.round(C(SL))+2, sh=Math.round(C(SD))+2, SN=sw*sh, SLt=new Uint8Array(SN);
+  const rr=Math.min(C(P.sr!=null?P.sr:4),(sw-2)/2,(sh-2)/2), slotT=C(thick+2*cl);
+  const free=Math.max(0,(sh-2)/2-slotT/2-C(2)); let scy=sh/2-(P.spos||0)/100*free; const xc=(x0+x1+1)/2, sxc=sw/2;
+  const holes=tabs.map(([a,b])=>[sxc+(a-xc)-C(cl), sxc+(b+1-xc)+C(cl)]);
+  const bkT=C(P.bkt+2*cl); let bky=scy-(slotT/2-C(cl))-C(P.bkt/2);
+  if(backing&&backTabs.length&&bky-bkT/2<1+C(2)){ const dlt=1+C(2)-(bky-bkT/2); scy+=dlt; bky+=dlt; }
+  const bholes=backTabs.map(([a,b])=>[sxc+(a-xc)-C(cl), sxc+(b+1-xc)+C(cl)]);
+  if(backing&&SD<thick+P.bkt+2*cl+6) warn.push('O suporte está fino para as letras e o apoio dos pontos: aumente a profundidade do suporte.');
+  for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){ const px=x+.5, py=y+.5;
+    if(px<1||px>sw-1||py<1||py>sh-1) continue;
+    const qx=Math.max(1+rr-px,0,px-(sw-1-rr)), qy=Math.max(1+rr-py,0,py-(sh-1-rr));
+    if(qx*qx+qy*qy>rr*rr) continue;
+    let hole=false; if(Math.abs(py-scy)<=slotT/2) for(const [a,b] of holes) if(px>=a&&px<=b){ hole=true; break; }
+    if(!hole&&Math.abs(py-bky)<=bkT/2) for(const [a,b] of bholes) if(px>=a&&px<=b){ hole=true; break; }
+    SLt[y*sw+x]=hole?1:2; }
+  const SZ=[0,SH-slotD,SH]; fixDiag(SLt,sw,sh,2);
+  return Object.assign({},M0,{L,H,lab,pieces,totem:true,yb,att,tabMM:[tabs.length?(tabs[0][1]-tabs[0][0]+1)*res:0,att==='none'?0:P.td],tabsN:tabs.length,plateMM:[plateW,(yb+1)*res],
+    stand:{L:SLt,W:sw,H:sh,Z:SZ,mm:[SL,SD,SH],posMM:(scy-1)*res,bkMM:(bky-1)*res},warnT:warn,xc,backing});
+}
+// Removes ruled notebook lines: thin, roughly horizontal (or vertical) structures that
+// recur across the page, confirmed by colour (pen strokes of another colour are kept).
+function removeRuled(v,w,h,thr,rgb){
+  const n=w*h, b=new Uint8Array(n); for(let i=0;i<n;i++) b[i]=v[i]>thr*0.6?1:0;
+  const cand=new Uint8Array(n), thinAny=new Uint8Array(n);
+  const pass=(horiz)=>{
+    const L=horiz?w:h, Cn=horiz?h:w, at=horiz?((r,t)=>r*w+t):((r,t)=>t*w+r);
+    const tmax=Math.max(4,Math.round(Math.max(w,h)/180)), band=2, SEG=10, segL=Math.ceil(L/SEG);
+    // run length across the line direction (thickness)
+    const thin=new Uint8Array(n);
+    for(let t=0;t<L;t++){ let r=0; while(r<Cn){ if(!b[at(r,t)]){r++;continue;} let e=r; while(e<Cn&&b[at(e,t)]) e++; if(e-r<=tmax) for(let k=r;k<e;k++){ thin[at(k,t)]=1; thinAny[at(k,t)]=1; } r=e; } }
+    const flag=new Uint8Array(Cn*SEG);
+    for(let r=0;r<Cn;r++) for(let sg=0;sg<SEG;sg++){ let c=0,tot=0;
+      for(let t=sg*segL;t<Math.min(L,(sg+1)*segL);t++){ tot++; for(let q=-band;q<=band;q++){ const rr=r+q; if(rr>=0&&rr<Cn&&thin[at(rr,t)]){c++;break;} } }
+      if(tot&&c/tot>=0.6) flag[r*SEG+sg]=1; }
+    const need=horiz?4:5;
+    for(let r=0;r<Cn;r++){ let cnt=0;
+      for(let sg=0;sg<SEG;sg++){ let f=0; for(let q=-3;q<=3&&!f;q++){ const rr=r+q; if(rr>=0&&rr<Cn&&flag[rr*SEG+sg]) f=1; } cnt+=f; }
+      if(cnt<need) continue;
+      for(let sg=0;sg<SEG;sg++){ if(!flag[r*SEG+sg]) continue;
+        for(let t=0;t<L;t++){ const i=at(r,t); if(thin[i]) cand[i]=1; }
+        for(let t=sg*segL;t<Math.min(L,(sg+1)*segL);t++) for(let q=-band;q<=band;q++){ const rr=r+q; if(rr<0||rr>=Cn) continue; const i=at(rr,t); if(thin[i]) cand[i]=1; } }
+    }
+  };
+  pass(true); pass(false);
+  // colour of the ruling = median of candidates; keep candidates of clearly different colour
+  let mr=-1,mg=0,mb=0;
+  if(rgb){ const R=[],G=[],B=[]; for(let i=0;i<n;i+=3) if(cand[i]){ R.push(rgb[i*4]);G.push(rgb[i*4+1]);B.push(rgb[i*4+2]); }
+    if(R.length>50){ const med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1];}; mr=med(R);mg=med(G);mb=med(B);
+      for(let i=0;i<n;i++){ const dd=Math.hypot(rgb[i*4]-mr,rgb[i*4+1]-mg,rgb[i*4+2]-mb);
+        if(cand[i]&&dd>70) cand[i]=0; else if(!cand[i]&&thinAny[i]&&dd<50) cand[i]=1; } } }
+  // keep strokes that cross the ruling
+  const Rk=Math.max(3,Math.round(Math.max(w,h)/250));
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x; if(!cand[i]) continue;
+    let up=0,dn=0,lf=0,rt=0;
+    for(let k=1;k<=Rk;k++){ if(y-k>=0&&b[i-k*w]&&!cand[i-k*w]) up=1; if(y+k<h&&b[i+k*w]&&!cand[i+k*w]) dn=1;
+      if(x-k>=0&&b[i-k]&&!cand[i-k]) lf=1; if(x+k<w&&b[i+k]&&!cand[i+k]) rt=1; }
+    if(!((up&&dn)||(lf&&rt))) v[i]=0; }
+  // leftover dashes: flat, thin pieces in the ruling's colour
+  if(mr>=0){ const tm=Math.max(4,Math.round(Math.max(w,h)/180))*2, seen=new Uint8Array(n), st=[], comp=[];
+    for(let i=0;i<n;i++){ if(seen[i]||v[i]<=thr*0.6) continue; comp.length=0; st.push(i); seen[i]=1;
+      let x0=w,x1=0,y0=h,y1=0,cr=0,cg=0,cb=0;
+      while(st.length){ const j=st.pop(); comp.push(j); const x=j%w,y=(j-x)/w; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; cr+=rgb[j*4];cg+=rgb[j*4+1];cb+=rgb[j*4+2];
+        for(const k of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1]) if(k>=0&&!seen[k]&&v[k]>thr*0.6){seen[k]=1;st.push(k);} }
+      const bw=x1-x0+1, bh=y1-y0+1, c=comp.length, dd=Math.hypot(cr/c-mr,cg/c-mg,cb/c-mb);
+      const flat=(bh<=tm&&bw>=3*bh)||(bw<=tm&&bh>=3*bw);
+      if(flat&&dd<70) for(const j of comp) v[j]=0; } }
+}
+function erode(m,w,h,r){ const inv=new Uint8Array(w*h); for(let i=0;i<w*h;i++) inv[i]=m[i]?0:1; const d=dilate(inv,w,h,r); for(let i=0;i<w*h;i++) inv[i]=d[i]?0:1; return inv; }
+// Outline-only simplification: finds scribbled / painted areas by ink density, replaces each
+// by its contour, keeps simple lines and small solid details (eyes) as they are.
+function simplifyOutline(m,w,h,rDen,lw,res,dth){ dth=dth||0.55;
+  const n=w*h, f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=m[i]?1:0;
+  const R=Math.max(2,Math.round(rDen)); let d=boxBlur(f,w,h,R);
+  let dense=new Uint8Array(n); for(let i=0;i<n;i++) dense[i]=d[i]>dth?1:0;
+  dense=erode(dilate(dense,w,h,R*0.35),w,h,R*0.35);           // join neighbouring dense spots
+  const region=dilate(dense,w,h,R*0.4);                      // cover the full painted area
+  // small painted spots (eyes, buttons) stay solid
+  const lab=new Int32Array(n), st=[], small=new Uint8Array(n), minA=4/(res*res);
+  let id=0;
+  for(let i=0;i<n;i++) if(region[i]&&!lab[i]){ id++; const comp=[]; st.push(i); lab[i]=id;
+    while(st.length){ const j=st.pop(); comp.push(j); const x=j%w,y=(j-x)/w;
+      for(const k of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1]) if(k>=0&&region[k]&&!lab[k]){lab[k]=id;st.push(k);} }
+    if(comp.length<minA) for(const j of comp) small[j]=1; }
+  const inner=erode(region,w,h,lw), out=new Uint8Array(n);
+  for(let i=0;i<n;i++){
+    if(small[i]) out[i]=m[i];
+    else if(region[i]) out[i]=inner[i]?0:1;
+    else out[i]=m[i]; }
+  removeSmall(out,w,h,Math.round(0.5/(res*res)));
+  return out;
+}
+/*CORE-END*/
+
+const $=id=>document.getElementById(id);
+const DEF={mode:'auto',thr:128,inv:false,smooth:0,width:40,res:0.2,base:'contour',margin:2.5,radius:3,bt:3,lh:1.6,fill:true,ring:'top',rd:9,rh:4.5,rg:0.8,cb:'#f2f2f2',cl:'#e0313b',split:true,lhg:0,stw:0,lock:true,sizeBy:'w',stBy:'h',att:'tab',bk:true,bkt:4,bkm:1.5,swl:0,pw:4,spos:0,sr:4,stxt:'',sfont:'Montserrat',sth:8,stk:1.5,sls:15,stc:'#4f5f4b',assm:'multi',pdp:1,lin:0,pcl:0.15,prod:'keychain',saved:{},grow:0,nolines:true,kout:false,ksimp:0.8,kow:0.6,kcm:'single',kcol:4,kfill:true,cf:'#ffffff',kd:45,kz:140,ky:0,kh:4.5,kb:1.4,flat:true,td:6,tw:50,tcl:0.25,sdp:30,sh:10,sm:6,cs:'#3b3f46',pm:6,sq:false,spw:0,sph:0,pr:4,pt:5,sd:1,sc:0.35,md:8,mh:3,mt:0.2,mo:'front',ms:0.6,cmode:'single',ncol:4,src:'image',text:'Seu nome',font:'Pacifico',bold:2,ls:0,tpos:'below',tsize:45,tgap:6};
+const PRESETS={
+  kid:{mode:'paper',thr:70,inv:false,smooth:0.1,grow:0.2,src:'both',text:'ISABELA',font:'Alfa Slab One',bold:1,ls:4,tpos:'below',tsize:24,tgap:3,base:'circle',margin:2.5,fill:true,bt:3,lh:1.2,ring:'top',rd:8,rh:4,rg:0.6,cb:'#f2c14e',cl:'#1b1b1b',cf:'#ffffff',kfill:true,width:34,cmode:'single',res:0.15,kd:45,kz:140,ky:0,kh:4.5,kb:1.4},
+  totem:{width:80,base:'contour',margin:4,bt:4,lh:2,fill:true,ring:'none',res:0.2},
+  stamp:{width:35}
+};
+function switchProd(np){
+  if(np===S.prod) return;
+  const snap={}; for(const k in DEF) if(k!=='prod'&&k!=='saved') snap[k]=S[k];
+  S.saved=Object.assign({},S.saved,{[S.prod]:snap});
+  const back=S.saved[np];
+  if(back){ for(const k in back) if(k in DEF && typeof back[k]===typeof DEF[k]) S[k]=back[k]; }
+  else if(PRESETS[np]) Object.assign(S,PRESETS[np]);
+  S.prod=np;
+}
+const FONTW={'Montserrat':'800','Fredoka':'700','Dancing Script':'700','Baloo 2':'800','Outfit':'700'};
+let S=Object.assign({},DEF), view='3d';
+try{ const s=JSON.parse(localStorage.getItem('chaveiro-cfg')||'null'); if(s) for(const k in DEF) if(k in s && typeof s[k]===typeof DEF[k]) S[k]=s[k]; }catch(e){}
+const save=()=>{ try{ localStorage.setItem('chaveiro-cfg',JSON.stringify(S)); }catch(e){} };
+$('sfont').innerHTML=$('font').innerHTML;
+for(const o of [...document.querySelectorAll('output[data-for]')]){
+  const k=o.dataset.for, sp=document.createElement('span'); sp.className='numw';
+  const nb=document.createElement('input'); nb.type='number'; nb.className='num'; nb.dataset.num=k; nb.inputMode='decimal'; nb.setAttribute('aria-label',k);
+  const u=document.createElement('span'); u.className='unit'; u.textContent=(o.dataset.u||'').trim();
+  sp.append(nb,u); o.replaceWith(sp);
+}
+const ctrls=[...document.querySelectorAll('[data-k]')];
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+function syncNums(keys){ for(const k of keys){ const r=$(k); if(r) r.value=String(S[k]); const nb=document.querySelector('input.num[data-num="'+k+'"]'); if(nb&&document.activeElement!==nb) nb.value=String(Math.round(S[k]*100)/100); } }
+function syncUI(){
+  for(const el of ctrls){ const k=el.dataset.k;
+    if(el.type==='checkbox') el.checked=!!S[k]; else el.value=String(S[k]); }
+  for(const nb of document.querySelectorAll('input.num')) if(document.activeElement!==nb) nb.value=String(Math.round(S[nb.dataset.num]*100)/100);
+  $('radRow').style.display = S.base==='rect'?'':'none';
+  const st=S.prod==='stamp', tt=S.prod==='totem', kd=S.prod==='kid';
+  const lim={bt:tt?80:6,lh:tt?20:5}; for(const k in lim){ $(k).max=lim[k]; if(S[k]>lim[k]) S[k]=lim[k]; }
+  $('lin').max=Math.max(0,Math.round((S.bt-0.8)*10)/10); if(S.lin>+$('lin').max) S.lin=+$('lin').max;
+  $('btLbl').textContent=tt?(S.base==='none'?'Espessura das letras':'Espessura da placa'):'Espessura da base';
+  $('bkRow').style.display=S.base==='none'?'':'none'; $('bkBox').style.display=S.base==='none'&&S.bk?'':'none'; $('smRow').style.display=S.swl>0?'none':'';
+  $('pwRow').style.display=S.att==='pins'||(S.base==='none'&&S.att==='tab')?'':'none'; $('twRow').style.display=S.att==='tab'&&S.base!=='none'?'':'none'; $('twRow2').style.display=S.att==='none'?'none':'';
+  for(const el of ctrls) if(el.type==='range'){ const nb=document.querySelector('input.num[data-num="'+el.dataset.k+'"]'); if(nb){ nb.min=el.min; nb.max=el.max; nb.step=el.step; } }
+  $('assmBox').style.display=st?'none':''; $('partsBox').style.display=S.assm==='parts'?'':'none';
+  { const dst=tt?$('totemSize'):$('sizeRows'); for(const id of ['lockRow','widthRow','lhgRow']) if($(id).parentNode!==dst) dst.appendChild($(id)); }
+  $('widthRow').querySelector('label').textContent=tt?'Largura':'Largura do desenho';
+  $('lhgRow').querySelector('label').textContent=S.lock?(tt?'Altura':'Altura do desenho'):(tt?'Altura (0 = proporcional)':'Altura do desenho (0 = proporcional)');
+  $('lhg').min=S.lock?5:0;
+  $('kidPanel').style.display=kd?'':'none'; $('kcBox').style.display=(S.kcm==='colors'||S.kout)?'':'none';
+  $('kcHint').textContent=S.kout&&S.kcm!=='colors'?'Só as cores marcadas como "Usar" ficam no chaveiro. A cor do contorno (caneta) é escolhida sozinha; toque nas cores para ajustar.':'Toque numa cor para ignorá-la (por exemplo, um rabisco de lápis claro).';  $('nolRow').style.display=S.mode==='paper'?'':'none';
+  for(const id of ['widthRow','marginRow','fillRow']) $(id).style.display=kd?'none':'';
+  $('base').closest('.row').style.display=kd?'none':''; $('src').closest('.row').style.display=kd?'none':''; $('totemPanel').style.display=tt?'':'none';
+  for(const b of document.querySelectorAll('[data-prod]')) b.setAttribute('aria-pressed',String(b.dataset.prod===S.prod));
+  $('stampPanel').style.display=st?'':'none'; $('msRow').style.display=S.mo==='front'?'none':''; $('basePanel').style.display=st?'none':''; $('ringPanel').style.display=(st||tt)?'none':'';
+  $('spre').value=['25','35','50','70'].includes(String(S.width))?String(S.width):'';
+  $('dlbtn').textContent=st?'Baixar placas STL (.zip)':tt?'Baixar totem STL (.zip)':'Baixar STL (.zip)';
+  $('cmode').closest('.row').style.display=kd?'none':'';
+  const cm=S.cmode==='colors';
+  $('colBox').style.display=cm?'':'none'; $('modeRow').style.display=cm?'none':''; $('thrRow').style.display=cm?'none':'';
+  document.querySelector('.trow').style.display = (S.src==='image'&&!kd)?'none':'';
+  document.querySelector('.brow').style.display = (S.src==='both'&&!kd)?'':'none';
+}
+const colorOnly=new Set(['cb','cl','cf','cs','stc']);
+const trackBy=k=>{ if(k==='width') S.sizeBy='w'; if(k==='lhg') S.sizeBy='h'; if(k==='stw') S.stBy='w'; if(k==='sth') S.stBy='h'; };
+for(const el of ctrls){
+  el.addEventListener('input',()=>{ const k=el.dataset.k; trackBy(k);
+    S[k] = el.type==='checkbox' ? el.checked : (typeof DEF[k]==='number' ? +el.value : el.value);
+    syncUI(); save();
+    if(colorOnly.has(k)) draw(); else if(k==='split') {} else schedule(); });
+}
+for(const b of document.querySelectorAll('[data-prod]')) b.addEventListener('click',()=>{ switchProd(b.dataset.prod); syncUI(); save(); schedule(); });
+$('spre').addEventListener('input',()=>{ if($('spre').value){ S.width=+$('spre').value; syncUI(); save(); schedule(); } });
+for(const nb of document.querySelectorAll('input.num')){
+  const k=nb.dataset.num, apply=fin=>{ let v=parseFloat(String(nb.value).replace(',','.')); if(!isFinite(v)) return;
+    const r=$(k); if(fin){ v=Math.max(+r.min,Math.min(+r.max,v)); } else if(v<+r.min||v>+r.max) return;
+    S[k]=v; trackBy(k); if(fin){ syncUI(); } else { r.value=String(v); } save(); if(colorOnly.has(k)) draw(); else schedule(); };
+  nb.addEventListener('input',()=>apply(false)); nb.addEventListener('change',()=>apply(true));
+  nb.addEventListener('keydown',e=>{ if(e.key==='Enter') nb.blur(); });
+}
+$('reset').addEventListener('click',()=>{ S=Object.assign({},DEF); syncUI(); save(); schedule(); });
+
+let img=null, imgId=0, inkCache=null, work=null, model=null, timer=0;
+function stepDraw(img,sx,sy,sw,sh,tw,th){
+  let cur=img;
+  while(sw/2>=tw && sh/2>=th && sw>2){
+    const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(sw/2)); c.height=Math.max(1,Math.round(sh/2));
+    const x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+    x.drawImage(cur,sx,sy,sw,sh,0,0,c.width,c.height); cur=c; sx=0; sy=0; sw=c.width; sh=c.height;
+  }
+  const out=document.createElement('canvas'); out.width=tw; out.height=th;
+  const x=out.getContext('2d',{willReadFrequently:true}); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+  x.drawImage(cur,sx,sy,sw,sh,0,0,tw,th); return out;
+}
+function setSource(el, iw, ih){ img={el,w:iw,h:ih}; imgId++; inkCache=null; schedule(); }
+// Image -> black canvas whose alpha is the "ink" amount (so it can be combined with text)
+let colCache=null, clus=null, roles=[], pendingRoles=null;
+function imgColor(){
+  if(!img) return null;
+  if(colCache&&colCache.id===imgId) return colCache.c;
+  const k=Math.min(1,1200/Math.max(img.w,img.h)), w=Math.max(1,Math.round(img.w*k)), h=Math.max(1,Math.round(img.h*k));
+  colCache={id:imgId,c:stepDraw(img.el,0,0,img.w,img.h,w,h)}; return colCache.c;
+}
+function clusters(){
+  const c=imgColor(); if(!c) return null;
+  const key=imgId+'|'+S.ncol; if(clus&&clus.key===key) return clus;
+  const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data, n=w*h, step=Math.max(1,Math.floor(Math.sqrt(n/25000)));
+  const px=[]; for(let y=0;y<h;y+=step) for(let x=0;x<w;x+=step){ const i=(y*w+x)*4; if(d[i+3]>=128) px.push(d[i],d[i+1],d[i+2]); }
+  const C=kmeans(new Float32Array(px),px.length/3,S.ncol);
+  // background = cluster most common on the opaque border
+  const bc=C.map(()=>0); let bt=0,bo=0;
+  const look=(x,y)=>{ const i=(y*w+x)*4; bt++; if(d[i+3]<128) return; bo++; bc[nearest(C,d[i],d[i+1],d[i+2])]++; };
+  for(let x=0;x<w;x+=2){look(x,0);look(x,h-1);} for(let y=0;y<h;y+=2){look(0,y);look(w-1,y);}
+  let bg=-1; if(bo>bt*0.5){ bg=0; for(let k=1;k<C.length;k++) if(bc[k]>bc[bg]) bg=k; }
+  roles=C.map((_,k)=>k!==bg);
+  if(pendingRoles&&pendingRoles.roles&&pendingRoles.roles.length===C.length){ roles=pendingRoles.roles.slice(); pendingRoles.roles=null; }
+  clus={key,C}; renderSwatches(); return clus;
+}
+const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+function renderSwatches(){
+  const box=$('sw'); box.innerHTML='';
+  if(!clus) return;
+  clus.C.forEach((o,k)=>{ const b=document.createElement('button'); b.type='button'; b.className=roles[k]?'':'off';
+    const i=document.createElement('i'); i.style.background=hex(o.c); const sp=document.createElement('span'); sp.textContent=roles[k]?'Relevo':'Fundo';
+    b.append(i,sp); b.setAttribute('aria-pressed',String(roles[k]));
+    b.addEventListener('click',()=>{ roles[k]=!roles[k]; renderSwatches(); schedule(); }); box.append(b); });
+}
+function imgInk(){
+  if(!img) return null;
+  const cm=S.cmode==='colors', cl=cm?clusters():null;
+  const key=imgId+'|'+(cm?'c'+clus.key+roles.join(''):S.mode+(S.mode==='paper'?'|'+S.nolines+'|'+S.thr:''));
+  if(inkCache&&inkCache.key===key) return inkCache.c;
+  const src=imgColor(), w=src.width, h=src.height;
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d'); x.drawImage(src,0,0); const id=x.getImageData(0,0,w,h), d=id.data, n=w*h;
+  if(cm){ for(let p=0;p<n;p++){ const on=d[p*4+3]>=128 && roles[nearest(cl.C,d[p*4],d[p*4+1],d[p*4+2])]; d[p*4]=d[p*4+1]=d[p*4+2]=0; d[p*4+3]=on?255:0; } }
+  else if(S.mode==='paper'){
+    const lum=new Float32Array(n); for(let p=0;p<n;p++) lum[p]=0.299*d[p*4]+0.587*d[p*4+1]+0.114*d[p*4+2];
+    const r=Math.max(4,Math.round(Math.max(w,h)/30)); let bg=boxBlur(lum,w,h,r); bg=boxBlur(bg,w,h,r);
+    const va=new Float32Array(n); for(let p=0;p<n;p++) va[p]=Math.max(0,Math.min(255,(bg[p]-lum[p])*3.2))*(d[p*4+3]/255);
+    if(S.nolines) removeRuled(va,w,h,S.thr,d);
+    for(let p=0;p<n;p++){ d[p*4]=d[p*4+1]=d[p*4+2]=0; d[p*4+3]=va[p]; }
+  }
+  else { const v=inkValues(d,n,resolveMode(d,n,S.mode));
+  for(let p=0;p<n;p++){ d[p*4]=d[p*4+1]=d[p*4+2]=0; d[p*4+3]=v[p]; } }
+  x.putImageData(id,0,0); inkCache={key,c}; return c;
+}
+function textInk(){
+  const t=S.text.replace(/\s+$/,''); if(!t.trim()) return null;
+  const fs=200, font=`${FONTW[S.font]||'400'} ${fs}px "${S.font}", sans-serif`;
+  const lines=t.split('\n'), lh=fs*1.2, sw=S.bold/100*fs;
+  const mx=document.createElement('canvas').getContext('2d'); mx.font=font;
+  const ls=S.ls/100*fs; if('letterSpacing' in mx) mx.letterSpacing=ls+'px';
+  let mw=1; for(const l of lines) mw=Math.max(mw,mx.measureText(l).width);
+  const pad=fs*0.5+sw, c=document.createElement('canvas');
+  c.width=Math.ceil(mw+2*pad); c.height=Math.ceil(lines.length*lh+2*pad);
+  const x=c.getContext('2d'); x.font=font; if('letterSpacing' in x) x.letterSpacing=ls+'px';
+  x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#000'; x.strokeStyle='#000'; x.lineJoin='round'; x.lineWidth=sw*2;
+  lines.forEach((l,i)=>{ const y=pad+lh*(i+0.5); if(sw>0) x.strokeText(l,c.width/2,y); x.fillText(l,c.width/2,y); });
+  return c;
+}
+function cropInk(c){
+  const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;
+  let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(d[(y*w+x)*4+3]>16){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<0) return null;
+  return cropTo(c,[x0,y0,x1-x0+1,y1-y0+1]);
+}
+function cropTo(c,r){ const o=document.createElement('canvas'); o.width=r[2]; o.height=r[3];
+  o.getContext('2d').drawImage(c,r[0],r[1],r[2],r[3],0,0,r[2],r[3]); o.r=r; return o; }
+function compose(){
+  const I = S.src!=='text' ? (imgInk()&&cropInk(imgInk())) : null;
+  const T = S.src!=='image' ? (textInk()&&cropInk(textInk())) : null;
+  const cm=S.cmode==='colors' && !!I && S.prod!=='kid', kt=S.prod==='kid';
+  const IC = cm ? cropTo(imgColor(),I.r) : null;
+  let C, COL=null, TXT=null;
+  if(I&&T){
+    const iw=I.width, ih=I.height, th=Math.max(4,ih*S.tsize/100), tw=T.width*th/T.height, g=ih*S.tgap/100;
+    const pad=8; let ix,iy,tx,ty;
+    if(S.tpos==='below'){ ix=-iw/2; iy=0; tx=-tw/2; ty=ih+g; }
+    else if(S.tpos==='above'){ tx=-tw/2; ty=0; ix=-iw/2; iy=th+g; }
+    else if(S.tpos==='right'){ ix=0; iy=-ih/2; tx=iw+g; ty=-th/2; }
+    else { tx=0; ty=-th/2; ix=tw+g; iy=-ih/2; }
+    const x0=Math.min(ix,tx), y0=Math.min(iy,ty), x1=Math.max(ix+iw,tx+tw), y1=Math.max(iy+ih,ty+th);
+    C=document.createElement('canvas'); C.width=Math.ceil(x1-x0+2*pad); C.height=Math.ceil(y1-y0+2*pad);
+    const x=C.getContext('2d'); x.imageSmoothingQuality='high';
+    x.drawImage(I,ix-x0+pad,iy-y0+pad); x.drawImage(T,tx-x0+pad,ty-y0+pad,tw,th);
+    if(kt&&!cm){ TXT=document.createElement('canvas'); TXT.width=C.width; TXT.height=C.height; TXT.getContext('2d').drawImage(T,tx-x0+pad,ty-y0+pad,tw,th); }
+    if(cm){ COL=document.createElement('canvas'); COL.width=C.width; COL.height=C.height; COL.getContext('2d').drawImage(IC,ix-x0+pad,iy-y0+pad);
+      TXT=document.createElement('canvas'); TXT.width=C.width; TXT.height=C.height; TXT.getContext('2d').drawImage(T,tx-x0+pad,ty-y0+pad,tw,th); }
+  } else { C = I||T; if(cm) COL=IC; }
+  if(!C){ work=null; return; }
+  const k=Math.min(1,1600/Math.max(C.width,C.height)), ww=Math.max(1,Math.round(C.width*k)), wh=Math.max(1,Math.round(C.height*k));
+  const c=stepDraw(C,0,0,C.width,C.height,ww,wh);
+  work={c,w:ww,h:wh,data:c.getContext('2d').getImageData(0,0,ww,wh).data,
+    col:COL?stepDraw(COL,0,0,C.width,C.height,ww,wh):null, txt:TXT?stepDraw(TXT,0,0,C.width,C.height,ww,wh):null};
+}
+function compute(){
+  if(S.prod==='kid'){ model=buildKid(); draw(); report(); return; }
+  compose();
+  if(!work){ model=null; draw(); report(); return; }
+  const {c,w,h,data}=work, n=w*h, mode='alpha';
+  const v=inkValues(data,n,mode);
+  let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const on=(v[y*w+x]>S.thr)!==S.inv; if(on){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<0){ model=null; draw(); report(); return; }
+  const bw=x1-x0+1, bh=y1-y0+1;
+  let lw=Math.round(S.width/S.res);
+  if(S.lock&&S.sizeBy==='h'&&S.lhg>0) lw=Math.round(S.lhg/S.res*bw/bh);
+  lw=Math.max(4,Math.min(lw,1400));
+  const k=lw/bw, P=Math.ceil((S.grow+S.smooth)/S.res)+4;  // empty border so growing/smoothing never hits the edge
+  const iw=Math.max(1,Math.round(bw*k)), ih=Math.max(1,(!S.lock&&S.lhg>0)?Math.min(1400,Math.round(S.lhg/S.res)):Math.round(bh*k)), tw=iw+2*P, th=ih+2*P;
+  if(S.lock){ S.width=Math.round(iw*S.res*10)/10; S.lhg=Math.round(ih*S.res*10)/10; syncNums(['width','lhg']); }
+  const padDraw=src=>{ const t=stepDraw(src,x0,y0,bw,bh,iw,ih), o=document.createElement('canvas'); o.width=tw; o.height=th;
+    o.getContext('2d',{willReadFrequently:true}).drawImage(t,P,P); return o; };
+  const td=padDraw(c).getContext('2d').getImageData(0,0,tw,th).data;
+  let tv=inkValues(td,tw*th,mode);
+  tv=boxBlur(tv,tw,th,Math.round(S.smooth/S.res));
+  const lm=new Uint8Array(tw*th);
+  for(let i=0;i<tw*th;i++) lm[i]=((tv[i]>S.thr)!==S.inv)?1:0;
+  if(S.grow>0){ const g=dilate(lm,tw,th,S.grow/S.res); lm.set(g); }
+  if(S.mode==='paper' && S.src!=='text') removeSmall(lm,tw,th,Math.round(0.35/(S.res*S.res)));
+  let lab=null;
+  if(S.prod==='kid' && S.kfill){
+    const xd=work.txt?padDraw(work.txt).getContext('2d').getImageData(0,0,tw,th).data:null;
+    const isT=i=>xd&&xd[i*4+3]>100;
+    const dm=new Uint8Array(tw*th); for(let i=0;i<tw*th;i++) dm[i]=lm[i]&&!isT(i)?1:0;
+    const holes=enclosed(dm,tw,th);
+    lab=new Int16Array(tw*th).fill(-1);
+    for(let i=0;i<tw*th;i++){ if(lm[i]) lab[i]=0; else if(holes[i]&&!isT(i)){ lm[i]=1; lab[i]=1; } }
+  }
+  if(work.col&&clus&&S.prod!=='kid'){
+    const C=clus.C, rel=C.map((_,k)=>k).filter(k=>roles[k]), RC=rel.map(k=>C[k]);
+    const cd=padDraw(work.col).getContext('2d').getImageData(0,0,tw,th).data;
+    const xd=work.txt?padDraw(work.txt).getContext('2d').getImageData(0,0,tw,th).data:null;
+    lab=new Int16Array(tw*th).fill(-1);
+    for(let i=0;i<tw*th;i++){ if(!lm[i]) continue;
+      if(xd&&xd[i*4+3]>128){ lab[i]=C.length; continue; }
+      if(cd[i*4+3]<40||!RC.length){ lab[i]=-1; continue; }
+      lab[i]=rel[nearest(RC,cd[i*4],cd[i*4+1],cd[i*4+2])]; }
+    majority(lab,lm,tw,th,2);
+  }
+  model = S.prod==='stamp' ? buildStamp(S,lm,tw,th) : S.prod==='totem' ? buildTotem(S,lm,tw,th,lab) : buildModel(S,lm,tw,th,lab);
+  if(model && S.prod==='kid') model.kid=true;
+  if(model && model.totem) model.stxt=standText();
+  draw(); report();
+}
+const hue=c=>{ const [r,g,b]=c, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; if(d<8) return -1; let hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; return (hh*60+360)%360; };
+let kclus=null, kroles=[];
+function kidClusters(){
+  const ink=imgInk(), col=imgColor(); if(!ink||!col) return null;
+  const key=imgId+'|'+S.kcol+'|'+S.thr+'|'+S.nolines; if(kclus&&kclus.key===key) return kclus;
+  const w=col.width,h=col.height, a=ink.getContext('2d').getImageData(0,0,w,h).data, d=col.getContext('2d').getImageData(0,0,w,h).data;
+  const step=Math.max(1,Math.floor(Math.sqrt(w*h/60000))), px=[];
+  for(let y=0;y<h;y+=step) for(let x=0;x<w;x+=step){ const i=(y*w+x)*4; if(a[i+3]>S.thr) px.push(d[i],d[i+1],d[i+2]); }
+  const C=kmeans(new Float32Array(px),px.length/3,S.kcol);
+  kroles=C.map(()=>true); kclus={key,C};
+  if(pendingRoles&&pendingRoles.kroles&&pendingRoles.kroles.length===C.length){ kroles=pendingRoles.kroles.slice(); pendingRoles.kroles=null; kclus.auto=!!S.kout; }
+  renderKsw(); return kclus;
+}
+function renderKsw(){
+  const box=$('ksw'); box.innerHTML=''; if(!kclus) return;
+  kclus.C.forEach((o,k)=>{ const b=document.createElement('button'); b.type='button'; b.className=kroles[k]?'':'off';
+    const i=document.createElement('i'); i.style.background=vivid(hex(o.c)); const sp=document.createElement('span'); sp.textContent=kroles[k]?'Usar':'Ignorar';
+    b.append(i,sp); b.addEventListener('click',()=>{ kroles[k]=!kroles[k]; renderKsw(); schedule(); }); box.append(b); });
+}
+function standText(){
+  const t=(S.stxt||'').trim(); if(!t) return null;
+  const res=S.res, C=mm=>mm/res, fs0=200, font=`${FONTW[S.sfont]||'400'} ${fs0}px "${S.sfont}", sans-serif`;
+  const mx=document.createElement('canvas').getContext('2d'); mx.font=font; if('letterSpacing' in mx) mx.letterSpacing=(S.sls/100*fs0)+'px';
+  const m=mx.measureText(t), asc=m.actualBoundingBoxAscent||fs0*0.72, des=m.actualBoundingBoxDescent||0, cap=asc;
+  let k=C(S.sth)/cap, kx=(!S.lock&&S.stw>0)?C(S.stw)/Math.max(1,m.width*k):1;
+  if(S.lock&&S.stBy==='w'&&S.stw>0) k=C(S.stw)/Math.max(1,m.width);
+  if(S.lock){ S.sth=Math.round(cap*k*res*10)/10; S.stw=Math.round(m.width*k*res); syncNums(['sth','stw']); }
+  const pad=4, w=Math.ceil(m.width*k*kx)+2*pad, h=Math.ceil((asc+des)*k)+2*pad;
+  const cv=document.createElement('canvas'); cv.width=w*3; cv.height=h*3; const x=cv.getContext('2d');
+  x.font=`${FONTW[S.sfont]||'400'} ${fs0*k*3}px "${S.sfont}", sans-serif`; if('letterSpacing' in x) x.letterSpacing=(S.sls/100*fs0*k*3)+'px';
+  x.textBaseline='alphabetic'; x.fillStyle='#000'; x.save(); x.translate(pad*3,0); x.scale(kx,1); x.fillText(t,0,(pad+asc*k)*3); x.restore();
+  const d=stepDraw(cv,0,0,cv.width,cv.height,w,h).getContext('2d').getImageData(0,0,w,h).data;
+  const M=new Uint8Array(w*h); for(let i=0;i<w*h;i++) M[i]=d[i*4+3]>128?1:0;
+  fixDiag(M,w,h,1); return {L:M,W:w,H:h,mm:[w*res,h*res]};
+}
+function buildKid(){
+  const res=S.res, C=mm=>mm/res, R=S.kd/2, Rc=C(R), ringOn=S.ring!=='none';
+  const ext=ringOn?S.rd+Math.max(0,S.rg)+S.rh/2+1:1, m=Math.ceil(C(ext))+2;
+  const W=Math.ceil(2*Rc)+2*m, H=W, N=W*H, cx=W/2, cy=H/2, ss=3, cw=W*ss;
+  const rb=R-S.kb, hT=S.kh, gap=0.8, ri=rb-hT-gap, d=(R-S.kb)-ri, rc=ri+d/2, ccy=-d/2-S.ky/100*R;
+  // drawing
+  let dm=new Uint8Array(N), kcolData=null;
+  const ink=img?imgInk():null, cr=ink?cropInk(ink):null;
+  if(cr){
+    const a=cr.width/cr.height, hh=2*rc/Math.sqrt(1+a*a)*S.kz/100, ww=hh*a;
+    const cv=document.createElement('canvas'); cv.width=cw; cv.height=cw;
+    const x=cv.getContext('2d'); x.imageSmoothingQuality='high';
+    const pw=C(ww)*ss, ph=C(hh)*ss; x.drawImage(cr,cx*ss-pw/2,(cy+C(ccy))*ss-ph/2,pw,ph);
+    const sm=stepDraw(cv,0,0,cw,cw,W,H).getContext('2d').getImageData(0,0,W,H).data;
+    if(S.kcm==='colors'||S.kout){ const cv2=document.createElement('canvas'); cv2.width=cw; cv2.height=cw; const x2=cv2.getContext('2d'); x2.imageSmoothingQuality='high';
+      x2.drawImage(cropTo(imgColor(),cr.r),cx*ss-pw/2,(cy+C(ccy))*ss-ph/2,pw,ph);
+      kcolData=stepDraw(cv2,0,0,cw,cw,W,H).getContext('2d').getImageData(0,0,W,H).data; }
+    let v=new Float32Array(N); for(let i=0;i<N;i++) v[i]=sm[i*4+3];
+    v=boxBlur(v,W,H,Math.round(S.smooth/res));
+    for(let i=0;i<N;i++) dm[i]=((v[i]>S.thr)!==S.inv)?1:0;
+    if(S.grow>0) dm=dilate(dm,W,H,S.grow/res);
+    if(S.mode==='paper') removeSmall(dm,W,H,Math.round(0.35/(res*res)));
+  }
+  // name along the bottom edge
+  const tm=new Uint8Array(N), name=S.text.replace(/\s+/g,' ').trim();
+  if(name){
+    const cv=document.createElement('canvas'); cv.width=cw; cv.height=cw; const x=cv.getContext('2d');
+    const P=v=>C(v)*ss; let fs=P(hT)/0.72;
+    const font=f=>`${FONTW[S.font]||'400'} ${f}px "${S.font}", sans-serif`;
+    const rm=P(rb-hT/2), ls=S.ls/100*fs;
+    x.font=font(fs); let ws=[...name].map(ch=>x.measureText(ch).width); let tot=ws.reduce((a,b)=>a+b,0)+ls*(name.length-1);
+    const maxSpan=Math.PI*1.05; if(tot/rm>maxSpan){ const k=maxSpan*rm/tot; fs*=k; x.font=font(fs); ws=[...name].map(ch=>x.measureText(ch).width); tot=ws.reduce((a,b)=>a+b,0)+ls*k*(name.length-1); }
+    const lsk=tot>0?(tot-ws.reduce((a,b)=>a+b,0))/Math.max(1,name.length-1):0;
+    let th=Math.PI/2+tot/rm/2;
+    x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#000'; x.strokeStyle='#000'; x.lineJoin='round'; x.lineWidth=S.bold/100*fs*2;
+    [...name].forEach((ch,i)=>{ const a=th-(ws[i]/2)/rm;
+      x.save(); x.translate(cx*ss+rm*Math.cos(a),cy*ss+rm*Math.sin(a)); x.rotate(a-Math.PI/2);
+      if(S.bold>0) x.strokeText(ch,0,0); x.fillText(ch,0,0); x.restore();
+      th-=(ws[i]+lsk)/rm; });
+    const sm=stepDraw(cv,0,0,cw,cw,W,H).getContext('2d').getImageData(0,0,W,H).data;
+    for(let i=0;i<N;i++) tm[i]=sm[i*4+3]>128?1:0;
+  }
+  // keep the drawing out of the name band
+  if(name){ let a0=1e9,a1=-1e9;
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(tm[y*W+x]){ const a=Math.atan2(y+.5-cy,x+.5-cx); if(a<a0)a0=a; if(a>a1)a1=a; }
+    const pad=C(0.6)/Math.max(1,C(rb)), rin=C(rb-hT-0.6);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!dm[i]) continue; const r=Math.hypot(x+.5-cx,y+.5-cy), a=Math.atan2(y+.5-cy,x+.5-cx);
+      if(r>=rin && a>=a0-pad && a<=a1+pad) dm[i]=0; } }
+  // colour labels for the drawing
+  let dl=null;
+  if((S.kcm==='colors'||S.kout)&&kcolData){ const kc=kidClusters();
+    if(kc&&S.kout&&!kc.auto){ // pick the outline pen: the most used dark colour, plus colours very close to it
+      const lumC=kc.C.map(o=>0.299*o.c[0]+0.587*o.c[1]+0.114*o.c[2]); let best=-1,bs=-1;
+      kc.C.forEach((o,k)=>{ const sc=o.n*(lumC[k]<125?1:0.15); if(sc>bs){bs=sc;best=k;} });
+      const hb=hue(kc.C[best].c);
+      kroles=kc.C.map((o,k)=>{ if(k===best) return true; const h2=hue(o.c); if(hb<0||h2<0) return Math.hypot(o.c[0]-kc.C[best].c[0],o.c[1]-kc.C[best].c[1],o.c[2]-kc.C[best].c[2])<45;
+        const dh=Math.min(Math.abs(h2-hb),360-Math.abs(h2-hb)); return dh<12 && lumC[k]<150; });
+      kc.auto=true; renderKsw(); }
+    if(kc&&!S.kout&&kc.auto){ kroles=kc.C.map(()=>true); kc.auto=false; renderKsw(); }
+    if(kc&&S.kout){ // keep cells whose hue matches a kept colour (edges of thin lines keep the hue of the pen)
+      const keepH=kc.C.filter((o,k)=>kroles[k]).map(o=>({h:hue(o.c),c:o.c}));
+      for(let i=0;i<N;i++){ if(!dm[i]) continue; const c=[kcolData[i*4],kcolData[i*4+1],kcolData[i*4+2]], h2=hue(c);
+        let ok=false; for(const o of keepH){ if(o.h<0||h2<0){ if(o.h<0&&(h2<0||Math.max(...c)-Math.min(...c)<25)&&0.299*c[0]+0.587*c[1]+0.114*c[2]<170) ok=true; }
+          else { const dh=Math.min(Math.abs(h2-o.h),360-Math.abs(h2-o.h)); if(dh<16) ok=true; } if(ok) break; }
+        if(!ok) dm[i]=0; }
+      // clean: bridge small gaps, drop specks
+      dm=erode(dilate(dm,W,H,C(0.25)),W,H,C(0.25));
+      removeSmall(dm,W,H,Math.round(1/(res*res)));
+    }
+    if(kc&&S.kcm==='colors'){ const use=kc.C.map((_,k)=>k).filter(k=>kroles[k]), UC=use.map(k=>kc.C[k]); dl=new Int16Array(N).fill(-1);
+      for(let i=0;i<N;i++){ if(!dm[i]) continue; if(!UC.length){dm[i]=0;continue;} const k=use[nearest(UC,kcolData[i*4],kcolData[i*4+1],kcolData[i*4+2])];
+        // ignored colours: drop cells whose nearest overall colour is ignored
+        const kk=nearest(kc.C,kcolData[i*4],kcolData[i*4+1],kcolData[i*4+2]); if(!kroles[kk]){ dm[i]=0; continue; } dl[i]=k; }
+      majority(dl,dm,W,H,1); } }
+  // clip art inside the disc
+  const lim=Rc-C(0.6);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ if(Math.hypot(x+.5-cx,y+.5-cy)>lim){ dm[y*W+x]=0; tm[y*W+x]=0; } }
+  const fill=S.kfill?enclosed(dm,W,H):new Uint8Array(N);
+  // base disc + ring
+  const L=new Uint8Array(N);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(Math.hypot(x+.5-cx,y+.5-cy)<=Rc) L[y*W+x]=1;
+  let hole=null;
+  if(ringOn){ const [dx,dy]=DIRS[S.ring], off=Rc+C(S.rh/2+S.rg), rcx=cx+dx*off, rcy=cy+dy*off, Rr=C(S.rd/2);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(Math.hypot(x+.5-rcx,y+.5-rcy)<=Rr) L[y*W+x]=1;
+    hole=[rcx,rcy,C(S.rh/2)]; }
+  // labels: single -> 0 lines+name, 1 fill ; colours -> 0..K-1 drawing, K name, K+1 fill
+  if(dl&&S.kcm!=='colors') dl=null;
+  const K=dl?kclus.C.length:0, LN=dl?K:0, LF=dl?K+1:1;
+  const lab=(S.kfill||dl)?new Int16Array(N).fill(-1):null;
+  for(let i=0;i<N;i++){ if(!L[i]) continue;
+    if(tm[i]){ L[i]=2; if(lab) lab[i]=LN; }
+    else if(dm[i]){ L[i]=2; if(lab) lab[i]=dl?(dl[i]>=0?dl[i]:0):0; }
+    else if(S.kfill&&fill[i]&&Math.hypot((i%W)+.5-cx,Math.floor(i/W)+.5-cy)<=lim){ L[i]=2; if(lab) lab[i]=LF; } }
+  if(hole) for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(Math.hypot(x+.5-hole[0],y+.5-hole[1])<=hole[2]) L[y*W+x]=0;
+  fixDiag(L,W,H,2);
+  if(lab){ for(let i=0;i<N;i++) if(L[i]!==2) lab[i]=-1;
+    for(let i=0;i<N;i++) if(L[i]===2&&lab[i]<0) lab[i]=0;
+    fixColorDiag(L,lab,W,H,2); }
+  return {L,W,H,Z:[0,S.bt,S.bt+S.lh],res,pieces:1,ringOk:S.rd-S.rh>=2,noBase:false,lab,kid:true,kcols:dl?kclus.C.map(o=>hex(o.c)):null};
+}
+function schedule(){ $('busy').style.display='block'; clearTimeout(timer);
+  timer=setTimeout(async()=>{
+    try{ if(S.prod==='totem'&&S.stxt&&document.fonts&&document.fonts.load) await document.fonts.load(`${FONTW[S.sfont]||'400'} 200px "${S.sfont}"`).catch(()=>{});
+      if((S.src!=='image'||S.prod==='kid')&&document.fonts&&document.fonts.load) await document.fonts.load(`${FONTW[S.font]||'400'} 200px "${S.font}"`).catch(()=>{}); compute(); }
+    finally{ $('busy').style.display='none'; } },160); }
+
+function bbox(M){ const {L,W,H}=M; let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(L[y*W+x]){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  return [x0,y0,x1,y1]; }
+function shade(hex,f){ const n=parseInt(hex.slice(1),16); const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  return `rgb(${Math.round(r*f)},${Math.round(g*f)},${Math.round(b*f)})`; }
+function vivid(h){ let r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; if(mx-mn<0.04) return h;
+  const k=2.6, f=c=>Math.max(0,Math.min(1,l+(c-l)*k));
+  return '#'+[f(r),f(g),f(b)].map(c=>Math.round(c*255).toString(16).padStart(2,'0')).join(''); }
+function palette(lab){
+  if(!lab) return [];
+  if(model.kid&&model.kcols) return model.kcols.map(c=>{ const v=vivid(c); return [shade(v,1),shade(v,0.62)]; }).concat([[shade(S.cl,1),shade(S.cl,0.62)],[shade(S.cf,1),shade(S.cf,0.62)]]);
+  if(model.kid) return [[shade(S.cl,1),shade(S.cl,0.62)],[shade(S.cf,1),shade(S.cf,0.62)]];
+  return clus?clus.C.map(o=>[shade(hex(o.c),1),shade(hex(o.c),0.62)]).concat([[shade(S.cl,1),shade(S.cl,0.62)]]):[];
+}
+function dimLabel(x,txt,x0,y0,y1,side){ // vertical dimension line with label
+  x.strokeStyle='rgba(255,255,255,.75)'; x.fillStyle='#fff'; x.lineWidth=1;
+  x.beginPath(); x.moveTo(x0,y0); x.lineTo(x0,y1); x.moveTo(x0-4,y0); x.lineTo(x0+4,y0); x.moveTo(x0-4,y1); x.lineTo(x0+4,y1); x.stroke();
+  x.font='13px Inter,sans-serif'; x.textBaseline='middle'; x.textAlign=side<0?'right':'left'; x.fillText(txt,x0+side*8,(y0+y1)/2);
+}
+function drawSide(x,cw,ch){
+  const M=model, res=M.res;
+  x.fillStyle='rgba(255,255,255,.7)'; x.font='13px Inter,sans-serif'; x.textAlign='left'; x.textBaseline='top';
+  if(M.totem){ // side view: plaque standing in the stand
+    const [SL,SD,SH]=M.stand.mm, ph=M.plateMM[1], bt=S.bt, lh=M.noBase?0:S.lh, hasT=M.att!=='none', td=hasT?S.td:0, sd=Math.min(td+0.4,SH-1.2), tT=bt+2*S.tcl, pc=M.stand.posMM;
+    const Wmm=SD+16, Hmm=SH+ph+6, sc=Math.min(cw*0.42/Wmm, ch*0.72/Hmm), ox=cw*0.42-SD*sc/2, gy=ch*0.84;
+    const X=mm=>ox+mm*sc, Y=mm=>gy-mm*sc;
+    // stand with slot
+    x.fillStyle=S.cs; x.fillRect(X(0),Y(SH),SD*sc,SH*sc);
+    if(hasT){ x.fillStyle='#1b1d21'; x.fillRect(X(pc-tT/2),Y(SH),tT*sc,sd*sc); }
+    // plaque (or loose letters): tab + body, relief on the front (right)
+    const px0=pc-bt/2, bodyC=M.noBase?(M.lab?palette(M.lab)[0][0]:shade(S.cb,1)):shade(S.cb,1);
+    if(M.backing){ let bt0=1e9; for(let i=0;i<M.backing.length;i++) if(M.backing[i]){ bt0=Math.floor(i/M.W); break; }
+      const bh=(M.yb+1-bt0)*res, bc=M.stand.bkMM; x.fillStyle=shade(S.cs,1.35); x.fillRect(X(bc-S.bkt/2),Y(SH+bh),S.bkt*sc,bh*sc); if(hasT){ x.fillRect(X(bc-S.bkt/2),Y(SH),S.bkt*sc,td*sc); } }
+    x.fillStyle=bodyC; x.fillRect(X(px0),Y(SH+ph),bt*sc,ph*sc); if(hasT) x.fillRect(X(px0),Y(SH),bt*sc,td*sc);
+    if(M.stxt){ x.fillStyle=shade(S.stc,1); const th=M.stxt.mm[1]; x.fillRect(X(SD),Y(SH/2+th/2),Math.max(2,S.stk*sc),th*sc); }
+    let r0=1e9,r1=-1; for(let y=0;y<=M.yb;y++) for(let i=0;i<M.W;i++) if(M.L[y*M.W+i]===2){ if(y<r0)r0=y; if(y>r1)r1=y; break; }
+    const pal=palette(M.lab); let rc=shade(S.cl,1); if(M.lab){ for(let i=0;i<M.L.length;i++) if(M.L[i]===2&&M.lab[i]>=0&&pal[M.lab[i]]){ rc=pal[M.lab[i]][0]; break; } }
+    const li=Math.min(S.lin,bt-0.4);
+    if((lh>0||li>0)&&r1>=0){ const top=(M.yb+1-r0)*res, bot=(M.yb-r1)*res; x.fillStyle=rc; x.fillRect(X(px0+bt-li),Y(SH+top),(lh+li)*sc,(top-bot)*sc); }
+    const rx=X(SD)+14;
+    x.fillStyle='#fff'; x.textAlign='left'; x.textBaseline='top'; x.font='14px Inter,sans-serif';
+    x.fillText(`Espessura: ${M.noBase?'letras':'placa'} ${fmt(bt)} mm${lh>0?' + letra para fora '+fmt(lh)+' mm':''} = ${fmt(bt+lh)} mm${S.lin>0?' · letra para dentro '+fmt(Math.min(S.lin,bt-0.4))+' mm':''}`,12,12);
+    x.fillStyle='rgba(255,255,255,.75)'; x.font='13px Inter,sans-serif'; x.fillText(`Suporte: ${fmt(SL)} × ${fmt(SD)} × ${fmt(SH)} mm · vista de lado`,12,32);
+    dimLabel(x,`altura ${M.noBase?'das letras':'da placa'} ${fmt(ph)} mm`,rx,Y(SH+ph),Y(SH),1);
+    dimLabel(x,`suporte ${fmt(SH)} mm`,rx,Y(SH),Y(0),1);
+    if(hasT){ dimLabel(x,`encaixe ${fmt(td)} mm`,X(0)-14,Y(SH),Y(SH-td),-1);
+      x.fillStyle='rgba(255,255,255,.75)'; x.font='13px Inter,sans-serif'; x.textAlign='left'; x.textBaseline='top';
+      x.fillText(`Rasgo do suporte: ${fmt(sd)} mm de profundidade × ${fmt(tT)} mm (folga ${fmt(S.tcl)} mm)`,12,50); }
+    return; }
+  // cross-section through the row with the most relief
+  const parts = M.stamp ? M.parts.map(p=>({L:p.L,B:p.B,Z:p.Z,K:p.K,name:p.name.includes('macho')?'Macho':'Fêmea'})) : [{L:M.L,Z:M.Z,lab:M.lab}];
+  const W=M.W, H=M.H, rowsH=parts.length;
+  let zmax=0; for(const p of parts) zmax=Math.max(zmax,p.Z[p.Z.length-1]);
+  const sc=cw*(M.stamp?0.64:0.86)/(W*res), ex=Math.max(1,Math.min(8,(ch*0.5/rowsH)/(zmax*sc))), slot=ch/(rowsH+0.6);
+  parts.forEach((p,pi)=>{
+    let best=0,bn=-1; const topL=p.Z.length-1;
+    for(let y=0;y<H;y++){ let c=0; for(let i=0;i<W;i++){ const id=y*W+i;
+        if(M.stamp){ if(p.K&&(p.K[id]===3||p.K[id]===4)) c++; } else if(p.L[id]===topL||p.L[id]>=2) c++; } if(c>bn){bn=c;best=y;} }
+    const gy=slot*(pi+0.9), ox=M.stamp?16:(cw-W*res*sc)/2, pal=palette(p.lab);
+    for(let i=0;i<W;i++){ const id=best*W+i, l=p.L[id]; if(!l) continue; const zb=p.B?p.Z[p.B[id]]:0, z=p.Z[l];
+      const X=ox+i*res*sc, w=res*sc+0.6;
+      if(M.stamp){ const kk=p.K?p.K[id]:2;
+        if(kk===3){ x.fillStyle=shade(S.cb,1); x.fillRect(X,gy-S.pt*sc*ex,w,S.pt*sc*ex); x.fillStyle=shade(S.cl,1); x.fillRect(X,gy-z*sc*ex,w,(z-S.pt)*sc*ex); }
+        else { x.fillStyle=kk===4?shade(S.cb,0.8):shade(S.cb,1); x.fillRect(X,gy-z*sc*ex,w,(z-zb)*sc*ex); }
+        continue; }
+      const b1=M.noBase?z:Math.min(z,p.Z[1]);
+      x.fillStyle=shade(S.cb,1); x.fillRect(X,gy-b1*sc*ex,w,b1*sc*ex);
+      if(l>=2&&!M.noBase){ const li=Math.min(S.lin,b1-0.4); let c=shade(S.cl,1); if(p.lab&&p.lab[id]>=0&&pal[p.lab[id]]) c=pal[p.lab[id]][0]; x.fillStyle=c; x.fillRect(X,gy-z*sc*ex,w,(z-b1+li)*sc*ex); } }
+    const rx=ox+W*res*sc+14;
+    if(M.stamp){ const pz=p.Z[p.Z.length-1];
+      if(p.name==='Fêmea'){ const cd=Math.min(S.sd+0.2,S.pt-0.6); dimLabel(x,`placa ${fmt(S.pt)} mm`,rx,gy-S.pt*sc*ex,gy,1); dimLabel(x,`rebaixo ${fmt(cd)} mm`,rx+4,gy-S.pt*sc*ex,gy-(S.pt-cd)*sc*ex,1); }
+      else { dimLabel(x,`placa ${fmt(S.pt)} mm`,rx,gy-S.pt*sc*ex,gy,1); dimLabel(x,`relevo ${fmt(S.sd)} mm`,rx+4,gy-pz*sc*ex,gy-S.pt*sc*ex,1); }
+      const cd=Math.min(S.sd+0.2,S.pt-0.6);
+      x.fillStyle='#fff'; x.textAlign='left'; x.textBaseline='bottom'; x.font='13px Inter,sans-serif';
+      x.fillText(p.name==='Fêmea'?`Rebaixo da fêmea: ${fmt(cd)} mm de profundidade · folga ${fmt(S.sc)} mm em volta`:`Relevo do macho: ${fmt(S.sd)} mm`,12,gy-zmax*sc*ex-8); }
+    else { if(!M.noBase) dimLabel(x,`base ${fmt(p.Z[1])} mm`,Math.min(cw-130,rx),gy-p.Z[1]*sc*ex,gy,1);
+      dimLabel(x,M.noBase?`espessura ${fmt(zmax)} mm`:`letra para fora ${fmt(zmax-p.Z[1])} mm${S.lin>0?' · para dentro '+fmt(S.lin)+' mm':''}`,Math.min(cw-130,rx),gy-zmax*sc*ex,M.noBase?gy:gy-p.Z[1]*sc*ex,1); }
+  });
+  x.fillStyle='rgba(255,255,255,.7)'; x.textAlign='left'; x.textBaseline='top'; x.font='13px Inter,sans-serif';
+  x.fillText(`Corte no meio da peça${ex>1.05?' · altura aumentada '+fmt(Math.round(ex*10)/10)+'× para ver melhor':''}`,12,12);
+}
+function drawTotem(x,cw,ch){
+  const M=model, {L,W,res}=M, lab=M.lab, pal=palette(lab), noBase=M.noBase, topL=noBase?1:2;
+  let x0=W,x1=-1,y0=1e9; for(let y=0;y<=M.yb;y++) for(let i=0;i<W;i++) if(L[y*W+i]){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; }
+  const [SL,SD,SH]=M.stand.mm, slc=SL/res, shc=SH/res, dpc=SD/res*0.28;
+  const cols=Math.max(x1-x0+1,slc), rows=(M.yb-y0+1)+shc+dpc/2;
+  const sc=Math.min(cw*0.86/cols, ch*0.84/rows), st=Math.max(1,Math.floor(1/sc)), w=sc*st+0.6;
+  const ox=cw/2-(M.xc-x0)*sc - x0*sc + 0, oy=(ch-rows*sc)/2 - y0*sc + dpc/2*sc;
+  const yTop=oy+(M.yb+1)*sc, sx0=cw/2-slc*sc/2;
+  const sC=S.cs;
+  x.fillStyle=shade(sC,1.25); x.fillRect(sx0,yTop-dpc/2*sc,slc*sc,dpc/2*sc);
+  const cB=shade(S.cb,1), cL=shade(S.cl,1);
+  if(M.backing){ x.fillStyle=shade(sC,1.35); for(let j=0;j<=M.yb;j+=st) for(let i=0;i<W;i+=st) if(M.backing[j*W+i]) x.fillRect(ox+i*sc,oy+j*sc,w,sc*st+0.6); }
+  for(let j=y0;j<=M.yb;j+=st) for(let i=x0;i<=x1;i+=st){ const l=L[j*W+i]; if(!l) continue;
+    let c = (l===topL&&!noBase)||noBase ? cL : cB; if(lab&&l===topL&&lab[j*W+i]>=0&&pal[lab[j*W+i]]) c=pal[lab[j*W+i]][0];
+    x.fillStyle=c; x.fillRect(ox+i*sc,oy+j*sc,w,sc*st+0.6); }
+  x.fillStyle=shade(sC,1.12); x.fillRect(sx0,yTop,slc*sc,dpc/2*sc);
+  x.fillStyle=sC; x.fillRect(sx0,yTop+dpc/2*sc,slc*sc,shc*sc);
+  if(M.stxt){ const t=M.stxt, tx0=cw/2-t.W*sc/2, ty0=yTop+dpc/2*sc+(shc*sc-t.H*sc)/2; x.fillStyle=shade(S.stc,1);
+    const st2=Math.max(1,Math.floor(1/sc)); for(let j=0;j<t.H;j+=st2) for(let i=0;i<t.W;i+=st2) if(t.L[j*t.W+i]) x.fillRect(tx0+i*sc,ty0+j*sc,sc*st2+0.6,sc*st2+0.6); }
+}
+function drawStamp(x,cw,ch){
+  const M=model, {W,H,res}=M, gap=Math.round(6/res), cols=2*W+gap, rows=H;
+  const zmax=Math.max(...M.parts.map(p=>p.Z[p.Z.length-1])), is3d=view==='3d', fy=is3d?0.78:1;
+  const sc=Math.min(cw*0.9/cols, ch*0.74/(rows*fy+(is3d?zmax/res*0.9:0))), py=sc*fy, pz=is3d?sc/res*0.9:0;
+  const ox=(cw-cols*sc)/2, oy=(ch-(rows*py+zmax*pz))/2+zmax*pz, st=Math.max(1,Math.floor(1/sc)), w=sc*st+0.6, hh=py*st+0.6;
+  const col={1:['#3a3d42','#2a2c30'],2:[shade(S.cb,1),shade(S.cb,0.62)],3:[shade(S.cl,1),shade(S.cl,0.62)],4:[shade(S.cb,0.78),shade(S.cb,0.55)],5:[shade(S.cb,0.9),shade(S.cb,0.6)]};
+  for(let j=0;j<rows;j+=st){ const ry=oy+j*py;
+    M.parts.forEach((p,pi)=>{ const bx=ox+pi*(W+gap)*sc;
+      for(let i=0;i<W;i+=st){ const l=p.L[j*W+i]; if(!l) continue; const z=p.Z[l], c=col[p.K[j*W+i]]||col[2], sx=bx+i*sc;
+        if(is3d){ x.fillStyle=shade(S.cb,0.62); x.fillRect(sx,ry+py-z*pz,w,z*pz+0.6); }
+        x.fillStyle=c[0]; x.fillRect(sx,ry-z*pz,w,hh); } }); }
+  x.fillStyle='rgba(255,255,255,.8)'; x.font='13px Inter,sans-serif'; x.textAlign='center';
+  x.textBaseline='top'; x.fillText('Macho (dentro da sacola)',ox+W*sc/2,14); x.fillText('Fêmea (fora, espelhada)',ox+(W+gap)*sc+W*sc/2,14);
+}
+function draw(){
+  const cv=$('cv'), dpr=Math.min(2,window.devicePixelRatio||1), cw=cv.clientWidth, ch=cv.clientHeight;
+  if(!cw||!ch) return;
+  cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr);
+  const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,cw,ch);
+  if(!model){ x.fillStyle='rgba(255,255,255,.75)'; x.font='15px Inter,sans-serif'; x.textAlign='center';
+    x.fillText(work?'Nada detectado — ajuste a sensibilidade':(S.src==='image'?(img?'Nada detectado':'Carregando…'):'Digite um texto'),cw/2,ch/2); return; }
+  if(view==='side'){ drawSide(x,cw,ch); return; }
+  if(model.stamp){ drawStamp(x,cw,ch); return; }
+  if(model.totem && view==='3d'){ drawTotem(x,cw,ch); return; }
+  const {L,W,Z,res}=model, [bx0,by0,bx1,by1]=bbox(model), cols=bx1-bx0+1, rows=by1-by0+1;
+  const is3d=view==='3d', fy=is3d?0.78:1, zmax=Z[Z.length-1];
+  const zc=is3d?zmax/res*0.9:0;
+  const sc=Math.min(cw*0.86/cols, ch*0.82/(rows*fy+zc));
+  const py=sc*fy, pz=is3d?sc/res*0.9:0;
+  const ox=(cw-cols*sc)/2, oy=(ch-(rows*py+zmax*pz))/2+zmax*pz;
+  const st=Math.max(1,Math.floor(1/sc)), w=sc*st+0.6, hh=py*st+0.6;
+  const noBase=model.noBase, bT=S.cb, lT=noBase?S.cb:S.cl;
+  const cBT=shade(bT,1), cBS=shade(bT,0.62), cLT=shade(lT,1), cLS=shade(lT,0.62);
+  const lab=model.lab, topL=noBase?1:2, pal=palette(lab);
+  for(let j=by0;j<=by1;j+=st){
+    const ry=oy+(j-by0)*py;
+    for(let i=bx0;i<=bx1;i+=st){
+      const l=L[j*W+i]; if(!l) continue;
+      const sx=ox+(i-bx0)*sc, z=Z[l];
+      if(is3d){
+        const zb=noBase?z:Z[1];
+        x.fillStyle=cBS; x.fillRect(sx,ry+py-zb*pz,w,zb*pz+0.6);
+        if(l===2){ x.fillStyle=cLS; x.fillRect(sx,ry+py-z*pz,w,(z-Z[1])*pz+0.6); }
+      }
+      if(lab&&l===topL){ const c=pal[lab[j*W+i]]; x.fillStyle=c?c[0]:cLT; if(is3d){ x.fillStyle=c?c[1]:cLS; const zb=noBase?0:Z[1]; x.fillRect(sx,ry+py-z*pz,w,(z-zb)*pz+0.6); x.fillStyle=c?c[0]:cLT; } }
+      else x.fillStyle = (l===2||noBase)? (noBase?cBT:cLT) : cBT;
+      x.fillRect(sx,ry-z*pz,w,hh);
+    }
+  }
+}
+function report(){
+  const warn=$('warn'), stats=$('stats');
+  if(!model){ stats.innerHTML=''; $('badge').textContent='—'; warn.style.display='none'; return; }
+  if(model.totem){ const [pw,ph]=model.plateMM, [a,b,c]=model.stand.mm;
+    $('badge').textContent=`${model.noBase?'Letras':'Placa'} ${fmt(pw)} × ${fmt(ph)} mm`;
+    stats.innerHTML=`<span>${model.noBase?'Letras':'Placa'}: <b>${fmt(pw)} × ${fmt(ph)} mm</b>${model.att!=='none'?' (+ '+fmt(model.tabMM[1])+' mm de encaixe)':''}</span>${model.stxt?'<span>Texto da frente: <b>'+fmt(Math.round(model.stxt.mm[0]))+' × '+fmt(S.sth)+' mm</b></span>':''}<span>Espessura: <b>${model.noBase?fmt(S.bt)+' mm (letras)':fmt(S.bt)+' + '+fmt(S.lh)+' mm de relevo'}</b></span><span>Suporte: <b>${fmt(a)} × ${fmt(b)} × ${fmt(c)} mm</b></span>`;
+    const w=model.warnT.slice();
+    if(model.stxt){ if(S.sth>c-1) w.push('O texto da frente é mais alto que o suporte: diminua a altura das letras ou aumente a altura do suporte.'); if(model.stxt.mm[0]>a-2) w.push('O texto da frente é mais largo que o suporte: diminua a largura do texto ou aumente a largura do suporte.'); }
+    if(model.noBase) stats.innerHTML+=`<span>Letras soltas: <b>${model.pieces} peças</b>${model.att!=='none'?' · '+model.tabsN+' encaixes':''}</span>`; if(S.assm==='parts'&&S.bt-Math.max(0.4,S.lin)<0.8) w.push('O encaixe está fundo demais para essa espessura: deixe pelo menos 0,8 mm de base embaixo do rebaixo.'); if(model.pieces>1&&!model.noBase) w.push(`A placa ficou dividida em ${model.pieces} partes soltas: aumente a margem.`);
+    warn.textContent=w.join(' '); warn.style.display=w.length?'block':'none'; return; }
+  if(model.stamp){ const [pw,ph]=model.plateMM, [lw,lh]=model.logoMM;
+    $('badge').textContent=`Placas ${fmt(pw)} × ${fmt(ph)} mm`;
+    stats.innerHTML=`<span>Placa: <b>${fmt(pw)} × ${fmt(ph)} × ${fmt(S.pt)} mm</b></span><span>Rebaixo da fêmea: <b>${fmt(Math.min(S.sd+0.2,S.pt-0.6))} mm</b> (folga ${fmt(S.sc)} mm)</span><span>Logo: <b>${fmt(lw)} × ${fmt(lh)} mm</b></span><span>Ímãs: <b>${S.md>0?'4 × '+fmt(S.md)+'×'+fmt(S.mh)+' mm':'sem'}</b></span>`;
+    warn.textContent=model.warn.join(' '); warn.style.display=model.warn.length?'block':'none'; return; }
+  const [x0,y0,x1,y1]=bbox(model), r=model.res, wmm=(x1-x0+1)*r, hmm=(y1-y0+1)*r, z=model.Z[model.Z.length-1];
+  const q=countQuads(model.L,model.W,model.H,model.Z,r), mb=(84+q*100)/1048576;
+  $('badge').textContent=`${fmt(wmm)} × ${fmt(hmm)} × ${fmt(z)} mm`;
+  stats.innerHTML=`<span>Peça: <b>${fmt(wmm)} × ${fmt(hmm)} mm</b></span><span>Altura total: <b>${fmt(z)} mm</b></span><span>chaveiro.stl: <b>${mb<1?fmt(mb*1024|0)+' KB':fmt(Math.round(mb*10)/10)+' MB'}</b></span>`;
+  const w=[];
+  if(model.pieces>1) w.push(`A peça ficou dividida em ${model.pieces} partes soltas. ${model.noBase?'Use uma base ou aumente a largura.':'Aumente a margem ou marque “Preencher buracos”.'}`);
+  if(!model.ringOk) w.push('A parede da argola está fina (menos de 1 mm). Aumente o diâmetro externo ou diminua o furo.');
+  if(S.assm==='parts'&&!model.noBase&&S.bt-Math.max(0.4,S.lin)<0.8) w.push('O encaixe está fundo demais para essa espessura de base: deixe pelo menos 0,8 mm embaixo do rebaixo.');
+  if(S.rh<3.5 && S.ring!=='none') w.push('Furo pequeno: argolas comuns de chaveiro pedem 4 mm ou mais.');
+  warn.textContent=w.join(' '); warn.style.display=w.length?'block':'none';
+}
+
+$('v3d').addEventListener('click',()=>{view='3d';$('v3d').setAttribute('aria-pressed','true');$('vtop').setAttribute('aria-pressed','false');draw();});
+$('vtop').addEventListener('click',()=>{view='top';$('vtop').setAttribute('aria-pressed','true');$('v3d').setAttribute('aria-pressed','false');$('vside').setAttribute('aria-pressed','false');draw();});
+$('vside').addEventListener('click',()=>{view='side';for(const b of ['v3d','vtop']) $(b).setAttribute('aria-pressed','false');$('vside').setAttribute('aria-pressed','true');draw();});
+$('v3d').addEventListener('click',()=>$('vside').setAttribute('aria-pressed','false'));
+const ro=new ResizeObserver(()=>draw()); ro.observe($('fig'));
+
+function loadFile(f){
+  if(!f) return;
+  $('fname').textContent=f.name;
+  const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{ let iw=img.naturalWidth, ih=img.naturalHeight; if(!iw||!ih){ iw=1200; ih=1200; } setSource(img,iw,ih); URL.revokeObjectURL(url); };
+  img.onerror=()=>{ $('fname').textContent='Não consegui abrir esse arquivo. Tente PNG, JPG ou SVG.'; };
+  img.src=url;
+}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+document.querySelector('label[for=file]').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('file').click(); } });
+const fig=$('fig');
+fig.addEventListener('dragover',e=>{e.preventDefault();fig.classList.add('drop');});
+fig.addEventListener('dragleave',()=>fig.classList.remove('drop'));
+fig.addEventListener('drop',e=>{e.preventDefault();fig.classList.remove('drop');loadFile(e.dataTransfer.files[0]);});
+
+const PROD_NAMES={keychain:'Chaveiro',kid:'Desenho infantil',totem:'Totem',stamp:'Estampador'};
+const PDB={ db:null, mem:[],
+  open(){ return new Promise(res=>{ try{ const r=indexedDB.open('gerador3d',1); r.onupgradeneeded=()=>r.result.createObjectStore('proj',{keyPath:'id'});
+    r.onsuccess=()=>{ this.db=r.result; res(true); }; r.onerror=()=>res(false); }catch(e){ res(false); } }); },
+  tx(mode){ return this.db.transaction('proj',mode).objectStore('proj'); },
+  all(){ if(!this.db) return Promise.resolve(this.mem.slice()); return new Promise(res=>{ try{ const q=this.tx('readonly').getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>res([]); }catch(e){ res([]); } }); },
+  put(o){ if(!this.db){ this.mem=this.mem.filter(x=>x.id!==o.id).concat([o]); return Promise.resolve(true); } return new Promise(res=>{ try{ const q=this.tx('readwrite').put(o); q.onsuccess=()=>res(true); q.onerror=()=>res(false); }catch(e){ res(false); } }); },
+  del(id){ if(!this.db){ this.mem=this.mem.filter(x=>x.id!==id); return Promise.resolve(true); } return new Promise(res=>{ try{ const q=this.tx('readwrite').delete(id); q.onsuccess=()=>res(true); q.onerror=()=>res(false); }catch(e){ res(false); } }); }
+};
+let curProj=null;
+function srcDataURL(){ if(!img) return null; const k=Math.min(1,1000/Math.max(img.w,img.h)), c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.w*k)); c.height=Math.max(1,Math.round(img.h*k)); c.getContext('2d').drawImage(img.el,0,0,c.width,c.height);
+  try{ return c.toDataURL('image/png'); }catch(e){ return null; } }
+function thumb(){ try{ const cv=$('cv'), t=document.createElement('canvas'); t.width=160; t.height=Math.round(160*cv.height/Math.max(1,cv.width)); t.getContext('2d').drawImage(cv,0,0,t.width,t.height); return t.toDataURL('image/jpeg',0.7); }catch(e){ return ''; } }
+async function saveProject(files){
+  const snap={}; for(const k in DEF) if(k!=='saved') snap[k]=S[k];
+  const now=new Date(), name=($('pname').value||'').trim()||(PROD_NAMES[S.prod]+' '+now.toLocaleDateString('pt-BR')+' '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+  const id=curProj&&curProj.name===name?curProj.id:'p'+now.getTime();
+  const rec={id,name,date:now.toISOString(),prod:S.prod,S:snap,img:srcDataURL(),roles:roles.slice(),kroles:kroles.slice(),thumb:thumb(),files:files||(curProj&&curProj.id===id?curProj.files:[])};
+  const ok=await PDB.put(rec); if(ok){ curProj=rec; $('pname').value=name; } renderProjects(); return ok;
+}
+async function renderProjects(){
+  const box=$('plist'), list=(await PDB.all()).sort((a,b)=>b.date.localeCompare(a.date)); box.innerHTML='';
+  if(!list.length){ const p=document.createElement('p'); p.className='hint'; p.textContent='Nenhum projeto salvo ainda.'; box.append(p); return; }
+  for(const r of list){ const it=document.createElement('div'); it.className='pitem';
+    const im=document.createElement('img'); if(r.thumb&&r.thumb.startsWith('data:image/')) im.src=r.thumb; im.alt='';
+    const t=document.createElement('div'); t.className='pt'; const b=document.createElement('b'); b.textContent=r.name;
+    const sp=document.createElement('span'); const d=new Date(r.date);
+    sp.textContent=(PROD_NAMES[r.prod]||'')+' · '+d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(r.files&&r.files.length?' · '+r.files.length+' arquivos':'');
+    t.append(b,sp);
+    const op=document.createElement('button'); op.type='button'; op.textContent='Abrir'; op.addEventListener('click',()=>openProject(r));
+    const de=document.createElement('button'); de.type='button'; de.textContent='Apagar';
+    de.addEventListener('click',async()=>{ if(de.dataset.c!=='1'){ de.dataset.c='1'; de.textContent='Confirmar'; setTimeout(()=>{ de.dataset.c=''; de.textContent='Apagar'; },3000); return; } await PDB.del(r.id); if(curProj&&curProj.id===r.id) curProj=null; renderProjects(); });
+    it.append(im,t,op,de); box.append(it); }
+}
+function openProject(r){
+  const keep=S.saved; S=Object.assign({},DEF); for(const k in r.S) if(k in DEF && typeof r.S[k]===typeof DEF[k]) S[k]=r.S[k]; S.saved=keep||{};
+  curProj=r; $('pname').value=r.name; pendingRoles={roles:r.roles,kroles:r.kroles}; syncUI(); save();
+  if(r.img&&r.img.startsWith('data:image/')){ const im=new Image(); im.onload=()=>{ $('fname').textContent=r.name; setSource(im,im.naturalWidth,im.naturalHeight); }; im.src=r.img; }
+  else { img=null; imgId++; inkCache=null; schedule(); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('psave').addEventListener('click',async()=>{ if(!model){ dlm.textContent='Monte o modelo antes de salvar.'; return; } const ok=await saveProject(); dlm.textContent=ok?'Projeto salvo.':'Não foi possível salvar neste navegador.'; });
+PDB.open().then(renderProjects);
+function sample(){
+  const c=document.createElement('canvas'); c.width=1000; c.height=420; const x=c.getContext('2d');
+  x.fillStyle='#111';
+  x.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?78:180; x.lineTo(200+r*Math.cos(a),215+r*Math.sin(a)); } x.closePath(); x.fill();
+  x.font='bold 200px Outfit, Arial, sans-serif'; x.textBaseline='middle'; x.fillText('LOGO',400,222);
+  setSource(c,c.width,c.height);
+}
+
+// Fora do claude.ai (ex.: site próprio ou iframe no Sigma), baixa pelo navegador.
+const webDL={save:async({filename,data})=>{ const u=URL.createObjectURL(data), a=document.createElement('a'); a.href=u; a.download=filename; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }};
+let dl=null;
+const dlb=$('dlbtn'), dlm=$('dlmsg');
+try{ if(window.claude&&typeof claude.use==='function') claude.use('downloads').then(n=>{dl=n; if(!n) dlm.textContent='Abra esta página no claude.ai para baixar os arquivos.';}).catch(()=>{}); else dl=webDL; }catch(e){ dl=webDL; }
+dlb.addEventListener('click',async()=>{
+  if(!model){ dlm.textContent='Ajuste a imagem primeiro.'; return; }
+  if(!dl){ dlm.textContent='Download indisponível aqui. Abra esta página no claude.ai, em um navegador.'; return; }
+  dlb.disabled=true; dlm.textContent='Gerando arquivos…';
+  await new Promise(r=>setTimeout(r,30));
+  try{
+    if(model.stamp){
+      const files=model.parts.map(p=>({name:p.name+'.stl',data:toSTL(p.L,model.W,model.H,p.Z,model.res,p.name,p.B)}));
+      const txt=`ESTAMPADOR MAGNÉTICO PARA SACOLAS DE PAPEL\r\n\r\nPlaca: ${fmt(model.plateMM[0])} x ${fmt(model.plateMM[1])} x ${fmt(S.pt)} mm\r\nRelevo: ${fmt(S.sd)} mm | Folga para o papel: ${fmt(S.sc)} mm\r\nÍmãs: ${S.md>0?'4 unidades de '+fmt(S.md)+' x '+fmt(S.mh)+' mm por placa (8 no total)':'sem ímãs'}\r\n\r\n1. Imprima as duas placas com a face do relevo para cima (como saem no arquivo), 100% de preenchimento ou 4+ paredes.\r\n2. Ímãs: ${S.mo==='front'?'os furos abrem na face de contato.':'os furos abrem por TRÁS de cada placa e ficam fechados na frente por uma película fina.'} Encaixe um ímã em cada furo da placa macho. Antes de colar os da fêmea, encoste as placas (frente com frente) e confira que se ATRAEM. Fixe com uma gota de cola instantânea.\r\n3. Uso: a placa macho vai por DENTRO da sacola, com o relevo virado para o papel. A fêmea vai por FORA, com o baixo relevo virado para o papel (vire-a como a página de um livro).\r\n4. Os ímãs alinham as placas. Aperte firme com os dedos ou com uma prensa pequena.\r\n\r\nDica: papel kraft de 80 a 150 g funciona melhor. Se o papel rasgar, aumente a folga; se a marca ficar fraca, aumente a altura do relevo.\r\n`;
+      files.push({name:'LEIA-ME.txt',data:new TextEncoder().encode(txt)});
+      await dl.save({filename:'estampador.zip',data:new Blob(zipParts(files),{type:'application/zip'})});
+      saveProject(files.map(f=>f.name));
+      dlm.textContent='Pronto! Descompacte o .zip e abra as duas placas no fatiador.'; return;
+    }
+    const {L,W,H,Z,res}=model, flush=S.lh<0.05&&!model.noBase, lin=model.noBase?0:Math.min(S.lin,S.bt-0.4);
+    const LC=flush?L.map(v=>v?1:0):L, ZC=flush?[0,Z[1]]:Z;
+    const files=[{name:model.totem?(model.noBase?'letras_totem.stl':'placa_totem.stl'):'chaveiro.stl',data:toSTL(LC,W,H,ZC,res,'completo')}];
+    const addST=()=>{ if(model.totem&&model.backing){ files.push({name:'apoio_dos_pontos.stl',data:toSTL(model.backing,W,H,[0,S.bkt],res,'apoio')}); }
+      if(model.totem&&model.stxt){ const t=model.stxt; files.push({name:'texto_frente_suporte.stl',data:toSTL(t.L,t.W,t.H,[0,S.stk],res,'texto')}); } };
+    if(model.totem){ const t=model.stand; files.push({name:'suporte_totem.stl',data:toSTL(t.L,t.W,t.H,t.Z,res,'suporte')}); }
+    if(S.split && !model.noBase){
+      const B=new Uint8Array(L.length), G=new Uint8Array(L.length);
+      for(let i=0;i<L.length;i++){ B[i]=L[i]?(lin>0&&L[i]===2?1:2):0; G[i]=L[i]===2?1:0; }
+      if(lin>0) fixDiag(B,W,H,2);
+      files.push({name:'base.stl',data:toSTL(B,W,H,lin>0?[0,Z[1]-lin,Z[1]]:[0,0.0001,Z[1]],res,'base')});
+    }
+    // colour pieces of the top level
+    const top=model.noBase?1:2, pieces=[];
+    if(model.lab&&model.kid){
+      const lst=model.kcols?model.kcols.map((c,k)=>['desenho_cor'+(k+1)+'_'+c.slice(1),k]).concat([['nome',model.kcols.length],['preenchimento',model.kcols.length+1]]):[['traco_e_nome',0],['preenchimento',1]];
+      for(const [nm,c] of lst){ const M=new Uint8Array(L.length); let any=0; for(let i=0;i<L.length;i++) if(L[i]===top&&model.lab[i]===c){M[i]=1;any=1;} if(any) pieces.push([nm,M]); }
+    } else if(model.lab&&clus){
+      const used=new Set(); for(let i=0;i<L.length;i++) if(L[i]===top&&model.lab[i]>=0) used.add(model.lab[i]); let n=1;
+      for(const c of [...used].sort((a,b)=>a-b)){ const M=new Uint8Array(L.length); for(let i=0;i<L.length;i++) M[i]=L[i]===top&&model.lab[i]===c?1:0;
+        pieces.push([c===clus.C.length?'texto':'cor'+(n++)+'_'+hex(clus.C[c].c).slice(1),M]); }
+    } else if(!model.noBase){ const M=new Uint8Array(L.length); for(let i=0;i<L.length;i++) M[i]=L[i]===2?1:0; pieces.push(['logo',M]); }
+    if(S.assm==='parts' && !model.noBase){
+      // base with pockets + loose pieces printed flat
+      files.length=0;
+      const all=new Uint8Array(L.length); for(let i=0;i<L.length;i++) all[i]=L[i]===2?1:0;
+      const pk=dilate(all,W,H,S.pcl/res), pd=Math.min(Math.max(0.4,S.lin),S.bt-0.4);
+      const BL=new Uint8Array(L.length); for(let i=0;i<L.length;i++) BL[i]=L[i]?(pk[i]?1:2):0;
+      fixDiag(BL,W,H,2);
+      files.push({name:(model.totem?'placa_totem':'base')+'_com_encaixe.stl',data:toSTL(BL,W,H,[0,S.bt-pd,S.bt],res,'base')});
+      for(const [nm,M] of pieces){ fixDiag(M,W,H,1); files.push({name:'peca_'+nm+'.stl',data:toSTL(M,W,H,[0,pd+S.lh],res,nm)}); }
+      if(model.totem){ const t=model.stand; files.push({name:'suporte_totem.stl',data:toSTL(t.L,t.W,t.H,t.Z,res,'suporte')}); }
+      files.push({name:'LEIA-ME.txt',data:new TextEncoder().encode(`PEÇAS SEPARADAS PARA ENCAIXAR\r\n\r\n1. Imprima o arquivo da base com a cor de fundo.\r\n2. Imprima cada arquivo peca_*.stl com a sua cor (todas saem deitadas, prontas para fatiar).\r\n3. Encaixe cada peça no rebaixo da base (${fmt(pd)} mm de profundidade, folga de ${fmt(S.pcl)} mm) e cole com uma gota de cola instantânea.\r\n4. Depois de montado, o relevo fica ${fmt(S.lh)} mm acima da base.\r\n\r\nDica: se a peça entrar apertada, aumente a folga; se ficar solta, diminua.\r\n`)});
+    } else if(S.split){
+      const Zc=model.noBase?Z:[Z[1]-lin,Z[1]+S.lh];
+      if(Zc[1]-Zc[0]>0.05) for(const [nm,M] of pieces) files.push({name:nm+'.stl',data:toSTL(M,W,H,Zc,res,nm)});
+    }
+    addST();
+    const blob=new Blob(zipParts(files),{type:'application/zip'});
+    await dl.save({filename:'chaveiro.zip',data:blob});
+    saveProject(files.map(f=>f.name));
+    dlm.textContent='Pronto! Descompacte o .zip e abra no fatiador.';
+  }catch(e){
+    const c=e&&e.code;
+    dlm.textContent = c==='declined'?'Download cancelado.' : c==='rate_limited'?'Aguarde um instante e tente de novo.' : c==='host_unavailable'?'Este app não salva arquivos. Abra o link em um navegador ou computador.' : 'Não foi possível baixar aqui. Tente abrir no navegador.';
+  }finally{ dlb.disabled=false; }
+});
+
+syncUI();
+(document.fonts&&document.fonts.load?document.fonts.load('bold 200px Outfit').catch(()=>{}):Promise.resolve()).then(sample);
+}
+</script>
+</body>
+</html>
